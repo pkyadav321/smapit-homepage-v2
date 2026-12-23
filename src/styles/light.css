@@ -24,24 +24,23 @@ body .hero {height:auto}
   .hero .reel-stage {aspect-ratio:406/720}
 }
 
-/* --- Headings: iOS liquid-glass specular finish matching .studio-cta --- */
+/* --- Headings: Apple iOS Liquid Glass white finish with organic liquid glow --- */
 body main .lamp {
   position:relative;background:none;
-  color:#e4e7f5;-webkit-text-fill-color:currentColor;
+  color:#f2f4fc;-webkit-text-fill-color:currentColor;
 }
 body main .lamp .lamp-box {display:flow-root;position:relative;color:inherit}
 body main .lamp-box > :is(.lamp-ink,.lamp-lit,.lamp-bloom,.lamp-rim) {display:block;color:inherit}
-/* Razor-sharp top glass catchlight + dark underside depth like .studio-cta's bevel. */
+/* Crisp translucent Liquid Glass rim catchlight + soft depth under every letter. */
 body main .lamp .lamp-rim {
-  --pad:.25em;
+  --pad:.3em;
   position:absolute;inset:calc(var(--pad)*-1);padding:var(--pad);
   pointer-events:none;user-select:none;opacity:var(--on,1);
   color:transparent;-webkit-text-fill-color:transparent;
-  text-shadow:0 -1px 0 #ffffffb8,0 1px 0 #050618e6,0 5px 12px #0404158c;
+  text-shadow:0 -1px 0 #ffffffd9,0 1px .5px #ffffff38,0 4px 12px #04041580;
 }
-/* Each shine ends on the colour it starts with: g and p tails cross that join.
-   Curved iOS smoked-glass body: bright upper sky reflection, crisp horizon drop,
-   deep reflective belly, and lower refractive bounce per text line. */
+/* Pure frosted crystal-white Liquid Glass body: smooth pillow curve with ZERO hard
+   horizontal line; starts and ends on #ffffff so g and p tails have no seam. */
 body main .lamp-ink {
   position:relative;
   /* Room for the g and y tails inside the painted area. */
@@ -50,94 +49,93 @@ body main .lamp-ink {
     linear-gradient(
       180deg,
       #ffffff 0%,
-      #f6f8ff 18%,
-      #dce2f6 38%,
-      #7c829e 46%,
-      #9ea5c4 62%,
-      #dce6ff 78%,
-      #ffffff 88%,
-      #e4e9f8 94%,
+      #f6f8ff 24%,
+      #d4dbf0 52%,
+      #eef2ff 78%,
       #ffffff 100%
     ),
-    linear-gradient(125deg,#ffe6d9,#d9d4f5 48%,#cde3ff);
+    linear-gradient(125deg,#fff0e8,#eae5fb 50%,#e2f0ff);
   background-size:100% 1lh,100% 100%;
   background-position:0 .12em,0 0;
   background-repeat:repeat-y,no-repeat;
-  background-blend-mode:normal;
   background-clip:text;-webkit-background-clip:text;
   -webkit-text-fill-color:transparent;
 }
 body main .lamp :is(.lamp-lit,.lamp-bloom) {
-  --pad:.45em;
+  --pad:.65em;
   position:absolute;inset:calc(var(--pad)*-1);padding:var(--pad);
   pointer-events:none;user-select:none;opacity:var(--on,0);
   --at:calc(var(--lx,0px) + var(--pad)) calc(var(--ly,0px) + var(--pad));
   -webkit-text-fill-color:transparent;
   background-clip:text;-webkit-background-clip:text;background-repeat:no-repeat;
-  /* Tight specular falloff around the cursor instead of a wide muddy halo. */
+  /* Smooth liquid falloff around the cursor, rising cleanly over resting glow. */
   mask-image:linear-gradient(rgb(0 0 0/var(--rest)),rgb(0 0 0/var(--rest))),
-    radial-gradient(circle clamp(115px,14vw,210px) at var(--at),rgb(0 0 0/var(--lit,0)) 0,rgb(0 0 0/calc(var(--lit,0)*.82)) 22%,rgb(0 0 0/calc(var(--lit,0)*.46)) 48%,rgb(0 0 0/calc(var(--lit,0)*.14)) 74%,transparent);
+    radial-gradient(circle clamp(170px,21vw,310px) at var(--at),rgb(0 0 0/var(--lit,0)) 0,rgb(0 0 0/calc(var(--lit,0)*.86)) 20%,rgb(0 0 0/calc(var(--lit,0)*.58)) 44%,rgb(0 0 0/calc(var(--lit,0)*.24)) 70%,transparent);
 }
 body main .lamp-box:not([data-on]) > :is(.lamp-lit,.lamp-bloom) {visibility:hidden}
-/* Mirror-sharp specular sweep + cursor hotspot + .studio-cta coral/violet/ice-blue
-   prismatic glass glint. High contrast keeps the letters wet and reflective. */
+/* Organic flowing liquid-glass pools (no hard lines/stripes): bright specular white
+   liquid + flowing coral, ice-blue, and violet refraction synced with the aura. */
 body main .lamp .lamp-lit {
-  --rest:.78;
+  --rest:.84;
   background-image:
-    radial-gradient(ellipse 140px 90px at var(--at),#ffffff 0%,#ffffffe6 22%,#dae9ff73 50%,transparent 76%),
-    linear-gradient(112deg,transparent 38%,#ffe1cc55 44%,#ffffff 48.5%,#ffffff 50.5%,#b8dcff75 54%,transparent 60%),
-    linear-gradient(180deg,#ffffff 0%,#ffffffeb 24%,#ffffff59 40%,transparent 45% 76%,#e6f0ff99 86%,#ffffffd9 94%,#ffffff 100%),
-    radial-gradient(closest-side,#ff9890b8 0%,#ff766f66 42%,#ff766f00 76%),
-    radial-gradient(closest-side,#7bc2ffb8 0%,#429eff66 42%,#429eff00 76%);
-  background-size:100% 100%,280% 100%,100% 1lh,42% 160%,42% 160%;
-  background-position:0 0,120% 0,0 var(--pad),12% 15%,88% 85%;
-  background-repeat:no-repeat,no-repeat,repeat-y,no-repeat,no-repeat;
-  animation:liquid-gloss 6s ease-in-out infinite;
+    radial-gradient(circle clamp(140px,17vw,240px) at var(--at),#ffffff 0%,#ffffffeb 24%,#e8f2ff6b 52%,transparent 78%),
+    radial-gradient(closest-side,#ffffff 0%,#ffffffe6 32%,#ffffff59 62%,transparent 100%),
+    radial-gradient(closest-side,#ff8f88e6 0%,#ff766f8f 38%,#ff766f26 68%,transparent 100%),
+    radial-gradient(closest-side,#6cc0ffeb 0%,#429eff94 38%,#429eff2e 68%,transparent 100%),
+    radial-gradient(closest-side,#d7c4ff99 0%,#9774fc45 45%,transparent 80%),
+    linear-gradient(180deg,#ffffffc8 0%,#ffffff48 26%,transparent 50% 68%,#ffffff52 88%,#ffffffc8 100%);
+  background-size:100% 100%,58% 185%,68% 210%,68% 210%,65% 200%,100% 1lh;
+  background-position:0 0,20% 25%,-30% 15%,130% 85%,50% 50%,0 var(--pad);
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,repeat-y;
+  animation:liquid-gloss 9s ease-in-out infinite alternate;
 }
-/* Tight rim aura matching .studio-cta (#ff766f, #9774fc, #429eff) — minimal spread,
-   zero foggy halo. */
+/* Luminous, vibrant Liquid Glass aura — stronger and more alive, yet clean without
+   muddy haze. Synced coral (#ff766f) and electric blue (#429eff) liquid pools. */
 body main .lamp .lamp-bloom {
-  --rest:.14;
-  text-shadow:0 0 .05em #ffffff75,0 0 .12em #9774fc59;
+  --rest:.38;
+  text-shadow:0 0 .08em #ffffffad,0 0 .2em #b69bffba,0 0 .36em #9774fc80;
 }
 body main .lamp .lamp-bloom:is(.is-warm,.is-cool) {
-  --rest:.28;
-  --glow:clamp(115px,14vw,210px);
-  mask-image:radial-gradient(closest-side,#000 8%,#000000ad 38%,#00000038 68%,transparent),
+  --rest:.52;
+  --glow:clamp(170px,21vw,310px);
+  mask-image:radial-gradient(closest-side,#000 10%,#000000c4 40%,#0000004d 70%,transparent),
     linear-gradient(rgb(0 0 0/var(--rest)),rgb(0 0 0/var(--rest))),
-    radial-gradient(circle var(--glow) at var(--at),rgb(0 0 0/var(--lit,0)) 0,rgb(0 0 0/calc(var(--lit,0)*.82)) 22%,rgb(0 0 0/calc(var(--lit,0)*.46)) 48%,rgb(0 0 0/calc(var(--lit,0)*.14)) 74%,transparent);
-  mask-size:52% 180%,100% 100%,100% 100%;
+    radial-gradient(circle var(--glow) at var(--at),rgb(0 0 0/var(--lit,0)) 0,rgb(0 0 0/calc(var(--lit,0)*.86)) 20%,rgb(0 0 0/calc(var(--lit,0)*.58)) 44%,rgb(0 0 0/calc(var(--lit,0)*.24)) 70%,transparent);
+  mask-size:68% 215%,100% 100%,100% 100%;
   mask-repeat:no-repeat;mask-composite:intersect,add,add;
 }
 body main .lamp .lamp-bloom.is-warm {
-  text-shadow:0 0 .08em #ff9a92cc,0 0 .15em #ff766f66;
-  animation:liquid-warm 7.5s ease-in-out infinite alternate;
+  text-shadow:0 0 .12em #ff9c94f0,0 0 .28em #ff766fc7;
+  animation:liquid-warm 9s ease-in-out infinite alternate;
 }
 body main .lamp .lamp-bloom.is-cool {
-  text-shadow:0 0 .08em #8cc8ffcc,0 0 .15em #429eff66;
-  animation:liquid-cool 7.5s ease-in-out infinite alternate;
+  text-shadow:0 0 .12em #7ec7fff0,0 0 .28em #429effc7;
+  animation:liquid-cool 9s ease-in-out infinite alternate;
 }
 body main .lamp-box:not([data-on]) > :is(.lamp-lit,.lamp-bloom) {animation:none}
 body main .sw-scene[data-unseen=true] .lamp-box > :is(.lamp-lit,.lamp-bloom,.lamp-rim) {visibility:hidden;animation:none}
 @media (prefers-reduced-motion:reduce) {
-  body main .lamp-box > :is(.lamp-lit,.lamp-bloom) {animation:none !important;background-position:0 0,52% 0,0 var(--pad),18% 15%,84% 85%}
-  body main .lamp-box > .is-warm {mask-position:18% 20%,0 0,0 0}
-  body main .lamp-box > .is-cool {mask-position:84% 80%,0 0,0 0}
+  body main .lamp-box > :is(.lamp-lit,.lamp-bloom) {animation:none !important;background-position:0 0,48% 35%,22% 85%,82% 15%,50% 50%,0 var(--pad)}
+  body main .lamp-box > .is-warm {mask-position:22% 85%,0 0,0 0}
+  body main .lamp-box > .is-cool {mask-position:82% 15%,0 0,0 0}
 }
 @keyframes liquid-warm {
-  0% {mask-position:-20% 15%,0 0,0 0}
-  50% {mask-position:48% 82%,0 0,0 0}
-  100% {mask-position:115% 22%,0 0,0 0}
+  0% {mask-position:-30% 15%,0 0,0 0}
+  35% {mask-position:22% 90%,0 0,0 0}
+  70% {mask-position:78% 28%,0 0,0 0}
+  100% {mask-position:125% 75%,0 0,0 0}
 }
 @keyframes liquid-cool {
-  0% {mask-position:120% 85%,0 0,0 0}
-  50% {mask-position:52% 18%,0 0,0 0}
-  100% {mask-position:-20% 78%,0 0,0 0}
+  0% {mask-position:130% 85%,0 0,0 0}
+  35% {mask-position:82% 10%,0 0,0 0}
+  70% {mask-position:24% 72%,0 0,0 0}
+  100% {mask-position:-25% 20%,0 0,0 0}
 }
 @keyframes liquid-gloss {
-  0%,52% {background-position:0 0,120% 0,0 var(--pad),10% 15%,90% 85%}
-  76% {background-position:0 0,48% 0,0 var(--pad),54% 72%,46% 28%}
-  100% {background-position:0 0,-25% 0,0 var(--pad),92% 20%,8% 80%}
+  0% {background-position:0 0,-15% 25%,-30% 15%,130% 85%,75% 20%,0 var(--pad)}
+  35% {background-position:0 0,38% 72%,22% 90%,82% 10%,30% 80%,0 var(--pad)}
+  70% {background-position:0 0,76% 24%,78% 28%,24% 72%,68% 65%,0 var(--pad)}
+  100% {background-position:0 0,115% 68%,125% 75%,-25% 20%,20% 25%,0 var(--pad)}
 }
 body main .lamp :is(span,a):not(.lamp-box,.lamp-ink,.lamp-lit,.lamp-bloom,.lamp-rim) {
   background:none;color:inherit;-webkit-text-fill-color:inherit;
