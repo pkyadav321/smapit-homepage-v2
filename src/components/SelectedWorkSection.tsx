@@ -89,12 +89,16 @@ export function SelectedWorkSection() {
   };
 
   // Compute vertical clip-path reveal for slide idx >= 1
-  const getSlideClip = (idx: number) => {
-    if (idx === 0) return "inset(0% 0 0 0)";
+  const getReveal = (idx: number) => {
+    if (idx === 0) return 1;
     const start = (idx - 0.15) / slideCount;
     const span = 0.25 / slideCount;
-    const reveal = clamp01((progress - start) / span);
-    const topPct = (1 - reveal) * 100;
+    return clamp01((progress - start) / span);
+  };
+
+  const getSlideClip = (idx: number) => {
+    if (idx === 0) return "inset(0% 0 0 0)";
+    const topPct = (1 - getReveal(idx)) * 100;
     return `inset(${topPct.toFixed(2)}% 0 0 0)`;
   };
 
@@ -128,6 +132,8 @@ export function SelectedWorkSection() {
             <article
               key={slide.num}
               className="sw-scene"
+              // Fully under the next slide, or not open yet: its glow can rest.
+              data-unseen={getReveal(idx) === 0 || (idx + 1 < slideCount && getReveal(idx + 1) === 1)}
               style={{
                 zIndex: idx + 1,
                 clipPath: getSlideClip(idx),

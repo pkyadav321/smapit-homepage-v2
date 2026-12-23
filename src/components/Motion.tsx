@@ -26,10 +26,18 @@ function rehearse() {
     copy.className = "rehearsal";
     copy.setAttribute("aria-hidden", "true");
     copy.inert = true;
-    for (const query of [".about-heading", ".service-title", ".creative-intro .lamp", ".testimonials-heading", ".about-photo-right", ".creative-canvas"]) {
-      const el = document.querySelector(query)?.cloneNode(true) as HTMLElement | undefined;
-      if (!el) continue;
+    for (const query of [".about-heading", ".services-intro .lamp", ".service-title", ".creative-intro .lamp", ".creative-chapter h3", ".sw-title", ".testimonials-heading", ".contact-heading", ".about-photo-right", ".creative-canvas"]) {
+      const source = document.querySelector<HTMLElement>(query);
+      if (!source) continue;
+      const el = source.cloneNode(true) as HTMLElement;
       el.removeAttribute("id");
+      if (el.matches(".lamp")) {
+        // The size of a blur decides how it is drawn, so rehearse at real size.
+        const real = getComputedStyle(source);
+        el.style.fontSize = real.fontSize;
+        el.style.lineHeight = real.lineHeight;
+        el.style.width = `${source.offsetWidth}px`;
+      }
       copy.append(el);
     }
     document.querySelector("main")?.append(copy);

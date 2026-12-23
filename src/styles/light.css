@@ -42,19 +42,77 @@ body main .lamp-ink {
 body main .lamp :is(.lamp-lit,.lamp-bloom) {
   --pad:.9em;
   position:absolute;inset:calc(var(--pad)*-1);padding:var(--pad);
-  pointer-events:none;user-select:none;opacity:var(--lit,0);
+  pointer-events:none;user-select:none;opacity:var(--on,0);
   --at:calc(var(--lx,0px) + var(--pad)) calc(var(--ly,0px) + var(--pad));
+  -webkit-text-fill-color:transparent;
+  background-clip:text;-webkit-background-clip:text;background-repeat:no-repeat;
+  /* A quiet glow at rest, like the button, rising around the cursor. */
+  mask-image:linear-gradient(rgb(0 0 0/var(--rest)),rgb(0 0 0/var(--rest))),
+    radial-gradient(circle clamp(190px,24vw,400px) at var(--at),rgb(0 0 0/var(--lit,0)) 0,rgb(0 0 0/calc(var(--lit,0)*.88)) 14%,rgb(0 0 0/calc(var(--lit,0)*.68)) 30%,rgb(0 0 0/calc(var(--lit,0)*.42)) 48%,rgb(0 0 0/calc(var(--lit,0)*.21)) 66%,rgb(0 0 0/calc(var(--lit,0)*.07)) 83%,transparent);
 }
 body main .lamp-box:not([data-on]) > :is(.lamp-lit,.lamp-bloom) {visibility:hidden}
-body main .lamp-lit {
-  -webkit-text-fill-color:#fff;
-  mask-image:radial-gradient(circle clamp(190px,24vw,400px) at var(--at),#000 0,#000000e6 14%,#000000b3 30%,#00000073 48%,#0000003b 66%,#00000014 83%,transparent);
+/* Glossy letters: white glass with a coral, violet and blue tint flowing through.
+   Steps keep the slow flow near 30 repaints a second, which holds scrolling smooth. */
+body main .lamp .lamp-lit {
+  --rest:.62;
+  background-image:
+    linear-gradient(112deg,transparent 38%,#fffffff2 49%,#fff 51%,transparent 62%),
+    linear-gradient(#fff 24%,#ffffffd9 43%,#ffffff2e 55%,#fff0 64% 78%,#fff),
+    radial-gradient(closest-side,#ffa89e 8%,#ffa89eb8 38%,#ffa89e4d 68%,#ffa89e00),
+    radial-gradient(closest-side,#92c5ff 8%,#92c5ffb8 38%,#92c5ff4d 68%,#92c5ff00),
+    linear-gradient(100deg,#efe9ff,#cdbcff 50%,#efe9ff);
+  /* The second layer is the shine on the upper half of every text line. */
+  background-size:260% 100%,100% 1lh,75% 230%,75% 230%,100% 100%;
+  background-repeat:no-repeat,repeat-y,no-repeat,no-repeat,no-repeat;
+  animation:liquid-gloss 11s steps(110) infinite alternate;
 }
-body main .lamp-bloom {
-  /* Shadows, not a blur filter: they are painted once and only the mask moves. */
-  -webkit-text-fill-color:transparent;
-  text-shadow:0 0 .09em #c9b9ff8c,0 0 .24em #a78effa6,0 0 .55em #8f75e273;
-  mask-image:radial-gradient(circle clamp(170px,21vw,350px) at var(--at),#000 0,#000000db 15%,#0000009e 31%,#0000005e 49%,#0000002b 67%,#0000000d 84%,transparent);
+/* The button's light, #ff766f and #429eff drifting over #9774fc, behind the
+   letters. Shadows, not a blur filter: a blur makes the first scroll stutter. */
+body main .lamp .lamp-bloom {
+  --rest:.3;
+  text-shadow:0 0 .12em #9774fc80,0 0 .5em #9774fc80;
+}
+body main .lamp .lamp-bloom:is(.is-warm,.is-cool) {
+  --rest:.5;
+  --glow:clamp(190px,24vw,400px);
+  mask-image:radial-gradient(closest-side,#000 10%,#000000bf 40%,#00000052 70%,transparent),
+    linear-gradient(rgb(0 0 0/var(--rest)),rgb(0 0 0/var(--rest))),
+    radial-gradient(circle var(--glow) at var(--at),rgb(0 0 0/var(--lit,0)) 0,rgb(0 0 0/calc(var(--lit,0)*.88)) 14%,rgb(0 0 0/calc(var(--lit,0)*.68)) 30%,rgb(0 0 0/calc(var(--lit,0)*.42)) 48%,rgb(0 0 0/calc(var(--lit,0)*.21)) 66%,rgb(0 0 0/calc(var(--lit,0)*.07)) 83%,transparent);
+  mask-size:78% 250%,100% 100%,100% 100%;
+  mask-repeat:no-repeat;mask-composite:intersect,add,add;
+}
+body main .lamp .lamp-bloom.is-warm {
+  text-shadow:0 0 .3em #ff766fe6;
+  animation:liquid-warm 11s steps(110) infinite alternate;
+}
+body main .lamp .lamp-bloom.is-cool {
+  text-shadow:0 0 .3em #429effe6;
+  animation:liquid-cool 11s steps(110) infinite alternate;
+}
+body main .lamp-box:not([data-on]) > :is(.lamp-lit,.lamp-bloom) {animation:none}
+body main .sw-scene[data-unseen=true] .lamp-box > :is(.lamp-lit,.lamp-bloom) {visibility:hidden;animation:none}
+@media (prefers-reduced-motion:reduce) {
+  body main .lamp-box > :is(.lamp-lit,.lamp-bloom) {animation:none !important;background-position:0 0,0 var(--pad),18% 95%,88% 5%,0 0}
+  body main .lamp-box > .is-warm {mask-position:18% 95%,0 0,0 0}
+  body main .lamp-box > .is-cool {mask-position:88% 5%,0 0,0 0}
+}
+@keyframes liquid-warm {
+  0% {mask-position:-45% 20%,0 0,0 0}
+  35% {mask-position:18% 95%,0 0,0 0}
+  70% {mask-position:78% 30%,0 0,0 0}
+  100% {mask-position:135% 80%,0 0,0 0}
+}
+@keyframes liquid-cool {
+  0% {mask-position:150% 85%,0 0,0 0}
+  35% {mask-position:88% 5%,0 0,0 0}
+  70% {mask-position:20% 70%,0 0,0 0}
+  100% {mask-position:-30% 15%,0 0,0 0}
+}
+@keyframes liquid-gloss {
+  0% {background-position:115% 0,0 var(--pad),-45% 20%,150% 85%,0 0}
+  35% {background-position:72% 0,0 var(--pad),18% 95%,88% 5%,0 0}
+  70% {background-position:28% 0,0 var(--pad),78% 30%,20% 70%,0 0}
+  100% {background-position:-15% 0,0 var(--pad),135% 80%,-30% 15%,0 0}
 }
 body main .lamp :is(span,a):not(.lamp-box,.lamp-ink,.lamp-lit,.lamp-bloom) {
   background:none;color:inherit;-webkit-text-fill-color:inherit;
@@ -64,6 +122,9 @@ body main .creative-intro .lamp-ink .muted-line {-webkit-text-fill-color:#a9a6bb
 body main .testimonial-quote .lamp-ink {background:none;-webkit-text-fill-color:currentColor}
 body main .testimonial-quote .lamp-ink .approach-word {color:#77738a;-webkit-text-fill-color:currentColor;transition:color .5s}
 body main .testimonial-quote .lamp-ink .approach-word.is-lit {color:#e6e2f2}
+body main .testimonial-quote :is(.lamp-lit,.lamp-bloom) {--rest:0;background:none;animation:none;-webkit-text-fill-color:#fff}
+body main .testimonial-quote .lamp-bloom:is(.is-warm,.is-cool) {display:none}
+body main .testimonial-quote .lamp-bloom {-webkit-text-fill-color:transparent;text-shadow:0 0 .09em #c9b9ff8c,0 0 .24em #a78effa6,0 0 .55em #8f75e273}
 body main .testimonial-quote :is(.lamp-lit,.lamp-bloom) .approach-word {opacity:.12;transition:opacity .5s}
 body main .testimonial-quote :is(.lamp-lit,.lamp-bloom) .approach-word.is-lit {opacity:1}
 
@@ -78,8 +139,8 @@ body main .testimonial-quote :is(.lamp-lit,.lamp-bloom) .approach-word.is-lit {o
 
 /* Paints every effect once at load, out of sight. See Motion.tsx. */
 .rehearsal {position:fixed;inset:80px 0 auto;height:420px;overflow:hidden;opacity:.01;pointer-events:none;z-index:5}
-body main .rehearsal .lamp.lamp.lamp {animation:focus-in 1.5s linear both;animation-timeline:auto}
-body main .rehearsal .lamp-box > :is(.lamp-lit,.lamp-bloom) {visibility:visible;opacity:.9;--lx:200px;--ly:30px}
+body main .rehearsal .lamp.lamp.lamp {position:absolute;top:0;left:0;margin:0;animation:focus-in 1.5s linear both;animation-timeline:auto}
+body main .rehearsal .lamp-box > :is(.lamp-lit,.lamp-bloom) {visibility:visible;opacity:.9;--on:1;--lit:1;--lx:200px;--ly:30px}
 .rehearsal > :not(.lamp) {position:absolute;top:0;width:300px;height:200px;animation:swing 1.5s linear both;animation-timeline:auto}
 .rehearsal > .creative-canvas {left:320px;animation-name:settle}
 
