@@ -39,7 +39,8 @@ body main .lamp .lamp-rim {
   color:transparent;-webkit-text-fill-color:transparent;
   text-shadow:0 -1px 0 #ffffffb8,0 1px 0 #050618e6,0 5px 12px #0404158c;
 }
-/* Curved iOS smoked-glass body: bright upper sky reflection, crisp horizon drop,
+/* Each shine ends on the colour it starts with: g and p tails cross that join.
+   Curved iOS smoked-glass body: bright upper sky reflection, crisp horizon drop,
    deep reflective belly, and lower refractive bounce per text line. */
 body main .lamp-ink {
   position:relative;
@@ -55,7 +56,8 @@ body main .lamp-ink {
       #9ea5c4 62%,
       #dce6ff 78%,
       #ffffff 88%,
-      #cfd6ee 100%
+      #e4e9f8 94%,
+      #ffffff 100%
     ),
     linear-gradient(125deg,#ffe6d9,#d9d4f5 48%,#cde3ff);
   background-size:100% 1lh,100% 100%;
@@ -84,7 +86,7 @@ body main .lamp .lamp-lit {
   background-image:
     radial-gradient(ellipse 140px 90px at var(--at),#ffffff 0%,#ffffffe6 22%,#dae9ff73 50%,transparent 76%),
     linear-gradient(112deg,transparent 38%,#ffe1cc55 44%,#ffffff 48.5%,#ffffff 50.5%,#b8dcff75 54%,transparent 60%),
-    linear-gradient(180deg,#ffffff 0%,#ffffffeb 24%,#ffffff59 40%,transparent 45% 76%,#e6f0ff99 86%,#ffffffd9 94%,transparent 100%),
+    linear-gradient(180deg,#ffffff 0%,#ffffffeb 24%,#ffffff59 40%,transparent 45% 76%,#e6f0ff99 86%,#ffffffd9 94%,#ffffff 100%),
     radial-gradient(closest-side,#ff9890b8 0%,#ff766f66 42%,#ff766f00 76%),
     radial-gradient(closest-side,#7bc2ffb8 0%,#429eff66 42%,#429eff00 76%);
   background-size:100% 100%,280% 100%,100% 1lh,42% 160%,42% 160%;
