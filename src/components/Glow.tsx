@@ -55,7 +55,7 @@ export function Glow({
         Math.max(0, -x, x - box.width),
         Math.max(0, -y, y - box.height)
       );
-      const reach = Math.max(220, Math.min(460, v.w * 0.32));
+      const reach = Math.max(130, Math.min(250, v.w * 0.18));
       const settled = arrives ? smooth((v.h * 0.68 - box.top) / (v.h * 0.12)) : 1;
       const lit = smooth(1 - away / reach) * v.energy;
       // Far from the cursor only the resting glow shows, so its place is moot.
@@ -83,6 +83,7 @@ export function Glow({
         <span className="lamp-bloom" aria-hidden="true">{text ?? children}</span>
         <span className="lamp-bloom is-warm" aria-hidden="true">{text ?? children}</span>
         <span className="lamp-bloom is-cool" aria-hidden="true">{text ?? children}</span>
+        <span className="lamp-rim" aria-hidden="true">{text ?? children}</span>
         <span className="lamp-ink">{children}</span>
         <span className="lamp-lit" aria-hidden="true">{text ?? children}</span>
       </span>
