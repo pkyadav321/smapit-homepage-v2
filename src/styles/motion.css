@@ -1,0 +1,72 @@
+/* Fade the blur itself, as well as its tint, into the film. */
+body .site-header {background:none;border:0;text-shadow:0 1px 7px #0009}
+body .site-header::before {
+  content:"";position:absolute;inset:0 0 -105%;z-index:-1;pointer-events:none;
+  background:linear-gradient(#090b12b8,#0a0b1180 45%,transparent);
+  backdrop-filter:blur(22px) saturate(125%);
+  -webkit-backdrop-filter:blur(22px) saturate(125%);
+  mask-image:linear-gradient(#000 12%,#000e 34%,#0008 57%,#0002 81%,transparent);
+}
+body .hero {padding-top:0}
+.hero-cta-wrap {display:flex;justify-content:center;position:relative;isolation:isolate}
+.hero-cta-wrap::before {
+  content:"";position:absolute;inset:9% 2%;z-index:-1;
+  background:linear-gradient(115deg,#ff766f,#9774fc 55%,#429eff);
+  filter:blur(19px);opacity:.32;transition:opacity .4s;
+}
+.hero-cta-wrap:has(:hover)::before {opacity:.62}
+.studio-cta {
+  display:inline-flex;align-items:center;justify-content:center;
+  position:relative;isolation:isolate;white-space:nowrap;gap:24px;
+  font-size:clamp(18px,1.4vw,24px);font-weight:500;line-height:1.15;
+  letter-spacing:-.025em;padding:15px 24px;color:#fff;
+  background:linear-gradient(157deg,#ffffff26,transparent 42%,#c7deff12),#18192487;
+  backdrop-filter:blur(18px) saturate(135%);border:1px solid #ffffff42;
+  box-shadow:inset 0 1px 1px #ffffff57,inset 0 -2px 3px #05061869,0 7px 13px #04041536;
+  transition:transform .45s cubic-bezier(.2,.75,.25,1),box-shadow .4s;
+}
+.studio-cta::before,.studio-cta::after {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.studio-cta::before {
+  background:radial-gradient(ellipse 68% 150% at var(--mx,12%) var(--my,0%),#fff5,transparent 65%),
+    linear-gradient(112deg,transparent 25%,#fff3 46%,transparent 60%) 120% 0/300% 100%;
+  opacity:.52;
+}
+.studio-cta::after {
+  inset:-1px;padding:1px;background:linear-gradient(125deg,#ffe1cc,#ffacaa65,transparent 44%,#8cbdff5e,#dae9ff);
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+}
+.studio-cta span {display:grid;place-items:center;color:#dcefff;transition:transform .4s;filter:drop-shadow(0 0 5px #acd9ff91)}
+.studio-cta:is(:hover,:focus-visible) span {transform:translate(3px,-3px)}
+.studio-cta:is(:hover,:focus-visible)::before {opacity:1}
+.studio-cta:focus-visible {outline:2px solid var(--coral);outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+  .studio-cta::before {animation:polish 6s ease-in-out infinite}
+  @keyframes polish {0%,62%{background-position:0 0,120% 0}100%{background-position:0 0,-20% 0}}
+}
+.market-names {font-weight:390;letter-spacing:.005em}
+body :is(.nav-link,.region-toggle,.region-dropdown a,.mega-list small,.smenu-btn-book,.smenu-btn-start,.mega-kicker,.mega-list b) {font-weight:440}
+body .site-header .nav-link {font-size:12px;letter-spacing:.015em}
+body :is(main,footer) :is(p,.service-description p,.section-label-text,.service-counter,.creative-chapter-label,.creative-nav-description,.creative-body,.contact-field label,.contact-email-link,.contact-phone-link,.contact-address,.faq-number-box,.faq-question-text,.why-row-toggle,.why-number,.why-result,.why-detail,.sw-client,.sw-category,.sw-open,.sw-film,.sw-all,.sw-count,.sw-count strong,.testimonial-services,.testimonial-author strong,.market-names,.contact-micro,.end-secondary,.end-primary,.contact-policy,.about-quote,.creative-end-line a,.services-eyebrow) {
+  font-weight:400;
+}
+body main :is(.contact-submit,.project-button,.why-cta,.faq-trigger,.creative-chapter-label span) {font-weight:480}
+body main :is(.service-description p,.about-quote,.faq-answer,.creative-body,.sw-copy p,.why-detail) {line-height:1.55;letter-spacing:0;color:#d0cfd3}
+body :is(button,input,textarea,summary,select,.region-toggle,.service-go,.sw-film,.sw-open,.sw-film i,.project-button,.why-cta,.contact-submit,.contact-input-wrap,.smenu-social a,.ask-tip,.ask-launch,.ask-launch::before,.ask-launch::after,.orb,.lens-input-bar,.lens-q-badge,.lens-close,.lens-submit-btn,.lens-scale,.ask-tip i,.lens-rec i) {border-radius:0!important}
+body .ask-launch::before {animation:none;border-color:#ffffff30;inset:-2px}
+body .ask-launch::after {right:0;top:0;width:6px;height:6px}
+body .ask-dock {transform:scale(.78)}
+body .orb {background:#16181d;box-shadow:inset 0 0 0 1px #ffffff24}
+body .orb-iris {border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:linear-gradient(145deg,#ff9991,#a397ed 55%,#327dde)}
+body .orb-pupil {border-radius:0;rotate:45deg}
+body .orb-shine {display:none}
+body .testimonials {padding-bottom:clamp(40px,6vw,104px)}
+@media(max-width:760px){
+  .studio-cta {gap:18px;font-size:17px;padding:13px 20px}
+  .market-names {font-size:clamp(11px,3.24vw,15px)}
+  .hero-actions {padding:18px max(12px,4vw) 24px;gap:18px 8px}
+}
+@media(prefers-reduced-motion:reduce) {
+ .studio-cta,.studio-cta::before,.studio-cta span {transition:none}
+}
+

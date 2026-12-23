@@ -1,0 +1,334 @@
+@import "./chrome.css";
+@import "./sections-top.css";
+@import "./sections-bottom.css";
+@import "./studio.css";
+@import "./direction.css";
+@import "./motion.css";
+@import "./light.css";
+
+:root {
+  --gutter: 20px;
+  --header: 44px;
+  --content: 1550px;
+  --accent: #8f75e2;
+  --accent-deep: #6e54c7;
+  --accent-bright: #c4b4f7;
+  --coral: #ff918c;
+  --coral-ink: #131416;
+  --charcoal: #131416;
+  --black: #131416;
+  --near-black: #131416;
+  --dark-deep: #0d0e10;
+  --dark-alt: #1b1c20;
+  --dark-section: #131416;
+  --light-section: #f4f4f6;
+  --white: #ffffff;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-soft: rgba(255, 255, 255, 0.07);
+  --line-light: rgba(19, 20, 22, 0.1);
+  --line-light-soft: rgba(19, 20, 22, 0.07);
+  --ask-bg: #131416;
+  --ask-line: rgba(255, 255, 255, 0.09);
+  --ask-soft: rgba(255, 255, 255, 0.55);
+  --ask-accent: #8f75e2;
+  --ask-highlight: #ff918c;
+  --status-green: #3ddc84;
+  --font-sans: "Urbanist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Urbanist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@media (min-width: 810px) {
+  :root {
+    --gutter: 40px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+html.smp-intro-lock,
+html.smp-menu-lock {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+video,
+svg {
+  max-width: 100%;
+}
+
+/* Shared Section Marks & Labels */
+.section-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  flex: none;
+  height: 14px;
+}
+
+.section-mark img {
+  height: 14px;
+  width: auto;
+  display: block;
+}
+
+.section-chevrons {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+
+.section-chevrons i {
+  display: block;
+  width: 8px;
+  height: 12px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 60% 0, 100% 50%, 60% 100%, 0 100%, 35% 50%);
+}
+
+.section-label-text {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+/* Shared Primary CTA Button (.project-button) */
+.project-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 60px;
+  background: var(--charcoal);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  overflow: hidden;
+  border: 0;
+  transition: background-color 0.4s ease, color 0.35s ease;
+}
+
+.project-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--coral);
+  transform: translateY(101%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-button:hover,
+.project-button:focus-visible {
+  color: var(--coral-ink);
+}
+
+.project-button:hover::before,
+.project-button:focus-visible::before {
+  transform: translateY(0);
+}
+
+.project-button > span {
+  position: relative;
+  z-index: 1;
+}
+
+.project-button .plus {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  z-index: 1;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-button .plus::before,
+.project-button .plus::after {
+  content: "";
+  position: absolute;
+  top: 9.5px;
+  left: 3px;
+  width: 14px;
+  height: 1.25px;
+  background: currentColor;
+}
+
+.project-button .plus::after {
+  transform: rotate(90deg);
+}
+
+.project-button:hover .plus,
+.project-button:focus-visible .plus {
+  transform: rotate(90deg);
+}
+
+/* Shared Keyframes */
+@keyframes hero-key {
+  0% {
+    transform: translate(-82%) scale(1);
+  }
+  100% {
+    transform: translate(-48%) scale(1.06);
+  }
+}
+
+@keyframes hero-haze {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(3%, -3%) scale(1.05);
+  }
+}
+
+@keyframes hero-sheen {
+  0% {
+    background-position: 130% 0;
+  }
+  42% {
+    background-position: -30% 0;
+  }
+  100% {
+    background-position: -30% 0;
+  }
+}
+
+@keyframes showreel-ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.42);
+  }
+}
+
+@keyframes ask-halo {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.09);
+  }
+}
+
+@keyframes ask-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes orb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ask-tip-in {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lens-veil {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes loader-glow {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes loader-fill-sweep {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -20% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+ 
+

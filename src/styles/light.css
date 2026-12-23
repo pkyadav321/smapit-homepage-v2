@@ -1,0 +1,144 @@
+/* Light, depth and motion. Loaded last. */
+
+/* --- Page light behind every section --- */
+html:root {background:#131416}
+html body {background:transparent}
+.atmosphere {position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.product-stage {position:fixed;top:0;left:0;z-index:-1;pointer-events:none;visibility:hidden;will-change:transform}
+html.lenis {height:auto}
+.lenis.lenis-stopped {overflow:clip}
+.lenis.lenis-smooth [data-lenis-prevent] {overscroll-behavior:contain}
+body main :is(.about,.service-section,.creative-story,.sw,.testimonials,.why-section,.faq-shell,.contact-section,.clients-section),
+body .hero,body .hero .hero-actions,body .studio-end {background:none}
+main .testimonials .testimonial-card {background:#191a20a6}
+.creative-story .creative-canvas {background:#12131580}
+
+main .contact-wave {mask:linear-gradient(transparent,#000 30%,transparent 92%)}
+.why-table-head .why-head-smapit {background:#ffffff0f}
+
+/* --- Film: full width at its own shape, never cropped or padded --- */
+body .hero {height:auto}
+.hero .reel-stage {flex:none;width:100%;aspect-ratio:16/9;background:#090912}
+.hero .reel-stage video {object-fit:fill;transform:none}
+@media (max-width:600px) and (max-aspect-ratio:1/1) {
+  .hero .reel-stage {aspect-ratio:406/720}
+}
+
+/* --- Headings: one lamp passes over the letters --- */
+body main .lamp {
+  position:relative;background:none;
+  color:#dcd8ea;-webkit-text-fill-color:currentColor;
+}
+body main .lamp .lamp-box {display:flow-root;position:relative;color:inherit}
+body main .lamp-box > :is(.lamp-ink,.lamp-lit,.lamp-bloom) {display:block;color:inherit}
+body main .lamp-ink {
+  position:relative;
+  /* Room for the g and y tails inside the painted area. */
+  padding-block:.12em .24em;margin-block:-.12em -.24em;
+  background:linear-gradient(105deg,#f4f1fb,#dbd4ee 55%,#c3bfe4);
+  background-clip:text;-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+body main .lamp :is(.lamp-lit,.lamp-bloom) {
+  --pad:.9em;
+  position:absolute;inset:calc(var(--pad)*-1);padding:var(--pad);
+  pointer-events:none;user-select:none;opacity:var(--lit,0);
+  --at:calc(var(--lx,0px) + var(--pad)) calc(var(--ly,0px) + var(--pad));
+}
+body main .lamp-box:not([data-on]) > :is(.lamp-lit,.lamp-bloom) {visibility:hidden}
+body main .lamp-lit {
+  -webkit-text-fill-color:#fff;
+  mask-image:radial-gradient(circle clamp(190px,24vw,400px) at var(--at),#000 0,#000000e6 14%,#000000b3 30%,#00000073 48%,#0000003b 66%,#00000014 83%,transparent);
+}
+body main .lamp-bloom {
+  /* Shadows, not a blur filter: they are painted once and only the mask moves. */
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 0 .09em #c9b9ff8c,0 0 .24em #a78effa6,0 0 .55em #8f75e273;
+  mask-image:radial-gradient(circle clamp(170px,21vw,350px) at var(--at),#000 0,#000000db 15%,#0000009e 31%,#0000005e 49%,#0000002b 67%,#0000000d 84%,transparent);
+}
+body main .lamp :is(span,a):not(.lamp-box,.lamp-ink,.lamp-lit,.lamp-bloom) {
+  background:none;color:inherit;-webkit-text-fill-color:inherit;
+}
+body main .creative-intro .lamp-ink .muted-line {-webkit-text-fill-color:#a9a6bb}
+/* The quote keeps its word-by-word reveal; the lamp only lights read words. */
+body main .testimonial-quote .lamp-ink {background:none;-webkit-text-fill-color:currentColor}
+body main .testimonial-quote .lamp-ink .approach-word {color:#77738a;-webkit-text-fill-color:currentColor;transition:color .5s}
+body main .testimonial-quote .lamp-ink .approach-word.is-lit {color:#e6e2f2}
+body main .testimonial-quote :is(.lamp-lit,.lamp-bloom) .approach-word {opacity:.12;transition:opacity .5s}
+body main .testimonial-quote :is(.lamp-lit,.lamp-bloom) .approach-word.is-lit {opacity:1}
+
+/* --- Renders with depth --- */
+.relief {position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;pointer-events:none}
+.relief[data-ready] {opacity:1}
+:is(.about-photo-right,.testimonial-portrait,.faq-image) {position:relative}
+.service-images .service-image::after {display:none}
+.about-stage-slot {display:none}
+.stage-ready .about-photo-left {background:none;overflow:visible}
+.stage-ready .about-photo-left img {visibility:hidden}
+
+/* Paints every effect once at load, out of sight. See Motion.tsx. */
+.rehearsal {position:fixed;inset:80px 0 auto;height:420px;overflow:hidden;opacity:.01;pointer-events:none;z-index:5}
+body main .rehearsal .lamp.lamp.lamp {animation:focus-in 1.5s linear both;animation-timeline:auto}
+body main .rehearsal .lamp-box > :is(.lamp-lit,.lamp-bloom) {visibility:visible;opacity:.9;--lx:200px;--ly:30px}
+.rehearsal > :not(.lamp) {position:absolute;top:0;width:300px;height:200px;animation:swing 1.5s linear both;animation-timeline:auto}
+.rehearsal > .creative-canvas {left:320px;animation-name:settle}
+
+/* --- Small responses to the cursor --- */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  :is(.studio-cta,.project-button,.why-cta,.contact-submit,.service-go,.sw-open,.sw-film) {
+    transition:translate .5s cubic-bezier(.2,.75,.25,1),background-color .3s,color .3s,box-shadow .4s;
+  }
+  :is(.studio-cta,.project-button,.why-cta,.contact-submit,.service-go,.sw-open,.sw-film)[data-lit] {
+    translate:var(--dx,0) var(--dy,0);
+  }
+  :is(.faq-item,.why-row,.creative-story-nav button) {position:relative}
+  :is(.faq-item,.why-row,.creative-story-nav button)::before {
+    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .6s;
+    background:radial-gradient(circle 340px at var(--mx,50%) var(--my,50%),#9c85f02b,#8f75e21a 34%,#8f75e20a 66%,transparent);
+  }
+  :is(.faq-item,.why-row,.creative-story-nav button)[data-lit]::before {opacity:1}
+  :is(.nav-link,.market-names span,.end-primary a) {transition:color .35s,text-shadow .5s,translate .5s}
+  body .site-header .nav-link:hover,.end-primary a:hover,.market-names span:hover {
+    color:#fff;text-shadow:0 0 12px #b7a2ff80,0 0 30px #8f75e259;
+  }
+  .market-names span:hover,.end-primary a:hover {translate:0 -2px}
+}
+
+/* --- Arrivals follow the scroll, both ways --- */
+@supports (animation-timeline:view()) {
+  @media (prefers-reduced-motion:no-preference) {
+    body main .lamp:not(.sw-title,.creative-chapter h3,.testimonial-quote) {
+      animation:focus-in linear both;animation-timeline:view();animation-range:entry 10% cover 30%;
+    }
+    /* These columns are sticky, so their sections drive the arrival. */
+    .service-section,.faq-shell {view-timeline:--column block}
+    body main section :is(.services-intro,.faq-intro) .lamp.lamp {animation-timeline:--column;animation-range:entry 16vh entry 58vh}
+    @keyframes focus-in {
+      from {opacity:.08;filter:blur(12px);transform:translateY(46px)}
+      70% {opacity:1}
+      to {opacity:1;filter:none;transform:none}
+    }
+    :is(.about-quote,.services-summary,.service-details,.testimonials-summary,.why-heading p,.why-row,.faq-item,.faq-summary,.contact-field,.contact-summary,.sw-head-row p) {
+      animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 22%;
+    }
+    .services-summary,.faq-summary {animation-timeline:--column;animation-range:entry 24vh entry 62vh}
+    @keyframes rise {from {opacity:.1;translate:0 38px}to {opacity:1;translate:0}}
+    .service-images .service-image {
+      animation:swing linear both;animation-timeline:view();animation-range:entry 0% cover 38%;
+      transition:none;
+    }
+    .service-images .service-image:nth-child(even) {--from:22deg}
+    @keyframes swing {
+      from {transform:perspective(1100px) translate3d(0,70px,-160px) rotateX(-14deg) rotateY(var(--from,-22deg))}
+      to {transform:none}
+    }
+    .creative-canvas,.testimonial-card {
+      animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 40%;
+    }
+    @keyframes settle {from {transform:perspective(1400px) translateY(60px) rotateX(-12deg) scale(.94)}to {transform:none}}
+  }
+}
+
+@media (max-width:1023px) and (prefers-reduced-motion:no-preference) {
+  .about-stage-slot {display:block;height:230px}
+}

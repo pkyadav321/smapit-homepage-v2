@@ -1,0 +1,115 @@
+body {
+  --night:#131416;
+  --line-light:#e9dfff21;
+  --dark-section:var(--night);
+  --light-section:var(--night);
+  --sub:#bcb6c8;
+  --shine:linear-gradient(90deg,#fff,#e0e1e4);
+  --key:#f5f5f6;
+  
+}
+.site-header {
+  background:#131416;
+  color:white;border-bottom:1px solid #f1e5ff19;
+}
+.brand-logo-img {filter:brightness(0) invert(1)}
+.site-header .brand-tag {background:none;color:#c2b7d4;padding:0 5px}
+.site-header :is(.nav-link,.menu-toggle,.region-toggle) {color:#f8f5ff;border-color:#ffffff2d}
+.site-header :is(.nav-link,.menu-toggle,.region-toggle):hover,.site-header .is-open>.nav-link {color:var(--accent)}
+.site-header .nav-link {letter-spacing:.015em;font-size:11px}
+.site-header .desktop-nav {gap:clamp(14px,1.55vw,28px)}
+.hero {
+  height:clamp(560px,100svh,1180px);
+  padding-top:0;position:relative;
+  background:#06030b;color:white;display:flex;flex-direction:column;isolation:isolate;
+}
+.reel-stage {position:relative;flex:1;min-height:0;isolation:isolate;overflow:hidden;scroll-margin-top:var(--header)}
+.reel-accessible {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.reel-stage video {display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+.ask-dock .ask-tip {opacity:0;animation:none;transition:opacity .2s}
+.ask-dock:is(:hover,:focus-within) .ask-tip {opacity:1}
+body .ask-dock {bottom:48px;right:18px;transform:scale(.82);transform-origin:right center}
+/* Shared lighting and type */
+main :is(.clients-section,.about,.service-section,.sw,.testimonials,.why-section,.faq-shell) {
+  background-color:var(--night);color:#faf8ff;
+}
+:is(.clients-grid,.about-grid,.services-grid,.creative-guides,.testimonials-grid,.why-guides,.faq-guides,.contact-guides,.footer-guides) {display:none}
+main .section-label-text {color:#d2bafb;letter-spacing:.12em;font-size:11px;font-weight:650}
+main :is(.services-intro h2,.creative-intro h2,.sw-head-row h2,.testimonials-heading,.why-heading h2,.faq-heading,.contact-heading) {
+  color:transparent;background:var(--shine);background-clip:text;padding-bottom:.09em;line-height:1;
+}
+main :is(.services-summary,.services-copy,.service-description p,.sw-head-row p,.testimonials-summary,.testimonial-author p,.why-heading p,.why-detail,.why-bottom p,.why-other-cell p,.faq-summary,.faq-copy,.faq-answer,.about-quote) {color:var(--sub);letter-spacing:-.012em;line-height:1.48}
+main .project-button,.why-section .why-cta,.contact-section .contact-submit {color:#120a20;background:var(--key);border-radius:38px;border:0}
+main .project-button::before {background:white}
+main .project-button:hover,.why-section .why-cta:hover,.contact-section .contact-submit:hover {color:#140627;background:#fff}
+body :is(.floating-menu-toggle,.back-to-top) {color:#fff;background:#160d24ce;border:1px solid #ffffff33;backdrop-filter:blur(12px)}
+body .mega-panel {background:linear-gradient(120deg,#140a23,#060509);color:white;border-color:#ffffff25}
+.mega-panel :is(.mega-kicker,.mega-kicker a,.mega-list b,.mega-list small,.mega-list i) {color:#d1c4e2}
+.mega-panel .mega-list li {border-color:#ffffff24}
+/* Client strip and product portraits */
+main .clients-section {background:linear-gradient(#0d0518,#040306);border-bottom:1px solid var(--line-light)}
+.clients-section .clients-motion {color:#c5addf}
+:is(.client-mark,.testimonial-logo-panel) img {filter:brightness(0) invert(1);opacity:.83}
+:is(.client-mark,.testimonial-logo-panel) img[data-tone="keep"] {filter:grayscale(1) invert(1) contrast(1.2)}
+:is(.client-mark,.testimonial-logo-panel) img[data-tone="invert"] {filter:grayscale(1)}
+main .about {background:var(--night)}
+.about .about-char,.testimonial-body .approach-word {color:#8b829d;transition:color .3s}
+.about .about-char.is-lit,.testimonial-body .approach-word.is-lit,.testimonial-author p b {color:white}
+.about-heading-line:last-child .about-char.is-lit {color:#c7a8ff}
+
+.about-photo-right::after,.testimonial-cut,.why-head-smapit::after,.faq-pictures::after {display:none}
+@media (min-width:1024px) {
+  .about .about-heading {font-size:clamp(44px,4.35vw,70px)}
+  .about .about-quote {max-width:40ch}
+}
+@media (min-width:1024px) and (max-width:1199px) {
+  .about .about-quote {margin-inline:auto}
+}
+/* Product studies */
+
+.service-card .service-counter,.faq-item .faq-number-box {color:#c29afc}
+.service-card .service-go {color:#fff;background:#26133d;border-color:#9a67ef70}
+.service-card:hover .service-go {background:#6e3fbd}
+.service-card .service-tag {color:#d9c7f8;padding:0;box-shadow:none;letter-spacing:0}
+.service-card .service-tags {flex-direction:row;flex-wrap:wrap;gap:12px 18px}
+.service-card .service-tag::before {content:"";display:inline-block;width:4px;height:4px;border-radius:50%;margin:0 8px .2em 0;background:#b188f8}
+.service-images .service-image {background:#180f24}
+.service-images .service-image::after {inset:0;width:auto;height:auto;clip-path:none;background:none}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+
+  .service-images .service-image {
+    transform:perspective(1000px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg));
+    transition:transform .5s cubic-bezier(.2,.75,.25,1),box-shadow .5s;
+  }
+   .service-images .service-image::after {opacity:0;transition:opacity .4s;
+  }
+  .service-images .service-image:hover::after {opacity:1}
+}
+
+.creative-intro h2 .muted-line {color:#b89be3}
+
+.creative-canvas :is(.creative-measure,.creative-canvas-plus,.creative-live-mark,.creative-canvas-grid) {visibility:hidden}
+
+
+ .testimonials .testimonial-card {background:#181a1d;box-shadow:none}
+.testimonial-card .testimonial-body {background:transparent}
+
+.testimonial-card .testimonial-portrait img {object-fit:contain;object-position:bottom}
+
+.why-section :is(.why-head-title,.why-head-sub,.why-other-cell .why-mobile-brand,.why-table-head>div:first-child,.why-plus,.why-number,.why-head-others .why-head-title) {color:#bfb4d0}
+.why-table-head .why-head-smapit {background:#24262a;box-shadow:none}
+.why-head-smapit .why-head-title,.why-section .why-row-toggle,.why-section .why-mobile-brand,.faq-shell .faq-trigger {color:#fff}
+.why-section :is(.why-table-head,.why-row,.why-row:last-child) {border-color:#fff2}
+.why-row .why-smapit-cell {background:#b58cff0f;border-inline-color:#fff1}
+.why-section .why-row.is-open .why-smapit-cell {background:#9f62ff22}
+
+.faq-shell .faq-accordion {background:transparent}
+.faq-shell .faq-plus::before,.faq-shell .faq-plus::after {background:#ddd1ef}
+.faq-shell .faq-item[data-open="true"] .faq-number-box {background:#432271}
+.contact-section .contact-wave {opacity:.24}
+
+@media (prefers-reduced-motion:reduce) {
+  .studio-cta,.studio-cta svg {transition:none}
+  .service-card:hover .service-image :is(video,img) {transform:none}
+}
