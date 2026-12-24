@@ -1,34 +1,36 @@
-/* Bright Gallery White Theme with Smapit Brand Gradients
-   Brand palette: Violet #7240C5 / #9774FC, Coral #FF766F / #FF9993,
-   Electric Blue #429EFF, Magenta #E0559C on luminous white #FCFCFE.
+/* Bright Gallery White Theme with Smapit Brand Gradients (High-Contrast Refined)
+   Brand palette: Violet #7240C5 / #9774FC, Coral #FF766F / #E84D5B,
+   Electric Blue #429EFF / #1D6FE8, Magenta #E0559C on bright white #FCFCFE.
    Loaded last in globals.css. */
 
 html:root {
   background: #fcfcfe;
-  color: #110f1a;
+  color: #0e0b18;
 }
 
 body {
   --night: #fcfcfe;
   --dark-section: #fcfcfe;
-  --light-section: #f5f4fa;
-  --sub: #524d66;
+  --light-section: #f5f3fb;
+  --sub: #47425c;
   --line: rgba(17, 15, 26, 0.1);
   --line-soft: rgba(17, 15, 26, 0.06);
   --line-light: rgba(17, 15, 26, 0.1);
   --line-light-soft: rgba(17, 15, 26, 0.06);
-  --key: #110f1a;
-  --brand-gradient: linear-gradient(115deg, #ff766f 0%, #9774fc 52%, #429eff 100%);
+  --key: #120e21;
+  --brand-gradient: linear-gradient(115deg, #eb4f64 0%, #7644eb 52%, #247ef5 100%);
+  --brand-gradient-soft: linear-gradient(125deg, rgba(255, 118, 111, 0.11) 0%, rgba(151, 116, 252, 0.13) 52%, rgba(66, 158, 255, 0.11) 100%);
+  --brand-gradient-dark: linear-gradient(115deg, #171029 0%, #27174d 54%, #15254a 100%);
   background: transparent;
-  color: #110f1a;
+  color: #0e0b18;
 }
 
-/* --- Header: Frosted Bright White Glass --- */
+/* --- Header: Frosted Bright White Glass with Subtle Brand Sheen --- */
 body .site-header {
-  background: rgba(255, 255, 255, 0.8);
-  color: #110f1a;
+  background: linear-gradient(90deg, rgba(255, 252, 253, 0.86), rgba(252, 250, 255, 0.86) 52%, rgba(248, 252, 255, 0.86));
+  color: #0e0b18;
   text-shadow: none;
-  border-bottom: 1px solid rgba(17, 15, 26, 0.08);
+  border-bottom: 1px solid rgba(114, 64, 197, 0.12);
   backdrop-filter: blur(22px) saturate(165%);
   -webkit-backdrop-filter: blur(22px) saturate(165%);
 }
@@ -42,35 +44,35 @@ body .brand-logo-img {
 }
 
 body .site-header .brand-tag {
-  color: #5c5672;
+  color: #554f6b;
 }
 
 body .site-header :is(.nav-link, .menu-toggle, .region-toggle) {
-  color: #1a1726;
+  color: #161224;
   border-color: rgba(17, 15, 26, 0.14);
 }
 
 body .site-header :is(.nav-link, .menu-toggle, .region-toggle):hover,
 body .site-header .is-open > .nav-link {
-  color: #7240c5;
-  text-shadow: 0 0 12px rgba(151, 116, 252, 0.3);
+  color: #6b38d9;
+  text-shadow: none;
 }
 
-/* Mega panel & dropdowns on bright white */
+/* Mega panel & dropdowns */
 body .mega-panel {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.97), rgba(249, 247, 255, 0.96) 55%, rgba(244, 249, 255, 0.97));
-  color: #110f1a;
-  border-color: rgba(17, 15, 26, 0.1);
+  background: linear-gradient(135deg, rgba(255, 253, 254, 0.98), rgba(248, 245, 255, 0.97) 55%, rgba(243, 249, 255, 0.98));
+  color: #0e0b18;
+  border-color: rgba(114, 64, 197, 0.14);
   box-shadow: 0 24px 64px rgba(17, 13, 31, 0.12);
 }
 
 body .mega-panel :is(.mega-kicker, .mega-kicker a, .mega-list b, .mega-list small, .mega-list i) {
-  color: #524d66;
+  color: #4f4a66;
 }
 
 body .mega-panel .mega-list a,
 body .mega-panel .mega-list strong {
-  color: #110f1a;
+  color: #0e0b18;
 }
 
 body .mega-panel .mega-list li {
@@ -78,78 +80,77 @@ body .mega-panel .mega-list li {
 }
 
 body .mega-feature {
-  background: linear-gradient(135deg, #fff5f4, #f4f0ff 54%, #eef6ff);
-  color: #110f1a;
-  border: 1px solid rgba(151, 116, 252, 0.18);
+  background: linear-gradient(135deg, #fff3f2, #f2edff 54%, #ebf4ff);
+  color: #0e0b18;
+  border: 1px solid rgba(151, 116, 252, 0.2);
 }
 
 body .mega-feature span {
-  color: #524d66;
+  color: #4f4a66;
 }
 
 body .mega-feature em i {
-  color: #7240c5;
+  color: #6b38d9;
 }
 
 body .region-dropdown {
-  background: rgba(255, 255, 255, 0.96);
-  color: #110f1a;
-  border-color: rgba(17, 15, 26, 0.12);
+  background: linear-gradient(160deg, #ffffff, #f8f5ff 60%, #f1f7ff);
+  color: #0e0b18;
+  border-color: rgba(114, 64, 197, 0.14);
   box-shadow: 0 16px 36px rgba(17, 13, 31, 0.12);
 }
 
 body .region-dropdown a {
-  color: #1a1726;
+  color: #161224;
 }
 
 body .region-dropdown a:hover {
-  background: rgba(151, 116, 252, 0.08);
-  color: #7240c5;
+  background: var(--brand-gradient-soft);
+  color: #6b38d9;
 }
 
-/* Mobile / slide-over menu */
 body .smenu-panel {
-  background: linear-gradient(155deg, #ffffff, #f8f5ff 55%, #f2f8ff);
-  color: #110f1a;
+  background: linear-gradient(155deg, #ffffff, #f7f3ff 55%, #eff7ff);
+  color: #0e0b18;
 }
 
 body .smenu-panel :is(a, button) {
-  color: #110f1a;
+  color: #0e0b18;
 }
 
 /* --- Hero Actions & Bright Liquid Glass Start-a-Project CTA --- */
 body .hero,
 body .hero .hero-actions {
-  color: #110f1a;
+  color: #0e0b18;
 }
 
 body .hero .reel-stage {
-  background: #f2f1f7;
+  background: linear-gradient(135deg, #f6f3fb, #eff4fc);
 }
 
 body .market-names {
-  color: #2d293e;
+  color: #241f36;
 }
 
 body .market-names span:hover {
-  color: #7240c5;
-  text-shadow: 0 0 12px rgba(151, 116, 252, 0.28);
+  color: #6b38d9;
+  text-shadow: none;
 }
 
 body .hero-cta-wrap::before {
   background: var(--brand-gradient);
   filter: blur(18px);
-  opacity: 0.44;
+  opacity: 0.42;
 }
 
 body .hero-cta-wrap:has(:hover)::before {
-  opacity: 0.72;
+  opacity: 0.68;
 }
 
 body .studio-cta {
-  color: #110f1a;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(248, 245, 255, 0.86) 52%, rgba(239, 247, 255, 0.92));
-  border: 1px solid rgba(151, 116, 252, 0.28);
+  color: #110d1f;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(246, 241, 255, 0.9) 52%, rgba(236, 246, 255, 0.94));
+  border: 1px solid rgba(118, 68, 235, 0.26);
   box-shadow:
     inset 0 1px 1px #ffffff,
     inset 0 -2px 4px rgba(114, 64, 197, 0.08),
@@ -158,34 +159,39 @@ body .studio-cta {
 
 body .studio-cta::before {
   background:
-    radial-gradient(ellipse 68% 150% at var(--mx, 12%) var(--my, 0%), rgba(255, 255, 255, 0.9), transparent 65%),
-    linear-gradient(112deg, transparent 25%, rgba(255, 255, 255, 0.75) 46%, transparent 60%) 120% 0 / 300% 100%;
+    radial-gradient(ellipse 68% 150% at var(--mx, 12%) var(--my, 0%), rgba(255, 255, 255, 0.92), transparent 65%),
+    linear-gradient(112deg, transparent 25%, rgba(255, 255, 255, 0.78) 46%, transparent 60%) 120% 0 / 300% 100%;
   opacity: 0.72;
 }
 
 body .studio-cta::after {
-  background: linear-gradient(125deg, #ff8f88, #9774fc 48%, #429eff);
-  opacity: 0.72;
+  background: linear-gradient(125deg, #ff7c76, #8758f5 48%, #348eff);
+  opacity: 0.76;
 }
 
 body .studio-cta span {
-  color: #5f38d6;
-  filter: drop-shadow(0 0 6px rgba(151, 116, 252, 0.35));
+  color: #5b32d4;
+  filter: drop-shadow(0 0 6px rgba(118, 68, 235, 0.3));
 }
 
 /* --- Shared Bright Sections & Ink --- */
 body :is(.hero, .about, .service-section, .testimonials, .faq-shell, .why-section, .creative-story, .sw) {
-  color: #110f1a;
+  color: #0e0b18;
 }
 
 body main :is(.clients-section, .about, .service-section, .sw, .testimonials, .why-section, .faq-shell, .contact-section) {
   background-color: transparent;
-  color: #110f1a;
+  color: #0e0b18;
 }
 
+/* Brand-gradient section eyebrows & counters instead of flat single colors */
 body main .section-label-text,
 body main .service-card .service-counter {
-  color: #7240c5;
+  background: linear-gradient(95deg, #d63d5c 0%, #6c38d9 52%, #1d6ee8 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 body main :is(
@@ -206,92 +212,106 @@ body main :is(
   .creative-body,
   .creative-nav-description
 ) {
-  color: #504b64;
+  color: #46415a;
 }
 
-/* --- Client Logo Strip (Dark crisp marks on white) --- */
+/* --- Client Logo Strip (Subtle Brand Gradient Ribbon + Crisp Dark Logos) --- */
 body main .clients-section {
-  border-bottom: 1px solid rgba(17, 15, 26, 0.08);
+  background: linear-gradient(90deg, rgba(255, 118, 111, 0.055), rgba(151, 116, 252, 0.065) 50%, rgba(66, 158, 255, 0.055));
+  border-top: 1px solid rgba(114, 64, 197, 0.09);
+  border-bottom: 1px solid rgba(114, 64, 197, 0.09);
 }
 
 body .clients-section .clients-motion {
-  color: #5a5470;
+  color: #4f4a66;
 }
 
 body .clients-section .clients-motion:hover {
-  color: #7240c5;
+  color: #6b38d9;
 }
 
 body :is(.client-mark, .testimonial-logo-panel) img {
   filter: brightness(0);
-  opacity: 0.76;
+  opacity: 0.8;
 }
 
 body :is(.client-mark, .testimonial-logo-panel) img[data-tone="keep"] {
-  filter: grayscale(1) contrast(1.15);
-  opacity: 0.84;
+  filter: grayscale(1) contrast(1.18);
+  opacity: 0.86;
 }
 
 body :is(.client-mark, .testimonial-logo-panel) img[data-tone="invert"] {
   filter: brightness(0);
-  opacity: 0.78;
+  opacity: 0.82;
 }
 
-/* --- Glossy Headings on Bright White: Obsidian-Crystal + Flowing Smapit Brand Liquid --- */
+/* --- High-Contrast Dark Jewel-Tone Smapit Brand Gradients on White Headings ---
+   ZERO bright/white stops inside text so contrast and legibility stay razor-sharp. */
 body main .lamp {
-  color: #141024;
+  color: #0c0916;
   -webkit-text-fill-color: currentColor;
 }
 
 body main .lamp .lamp-rim {
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.92), 0 8px 20px rgba(114, 64, 197, 0.14);
+  text-shadow: 0 2px 10px rgba(76, 29, 149, 0.1);
 }
 
 body main .lamp-ink {
   background-image:
     linear-gradient(
-      180deg,
-      #141024 0%,
-      #221a3d 28%,
-      #342859 52%,
-      #1e1736 78%,
-      #141024 100%
-    ),
-    linear-gradient(125deg, #2b1830, #1f163b 50%, #14223d);
-  background-size: 100% 1lh, 100% 100%;
-  background-position: 0 0.12em, 0 0;
-  background-repeat: repeat-y, no-repeat;
+      125deg,
+      #140d26 0%,
+      #27144a 34%,
+      #141c42 68%,
+      #120c22 100%
+    );
+  background-size: 100% 100%;
+  background-position: 0 0;
+  background-repeat: no-repeat;
 }
 
+/* Deep rich flowing brand liquid pools — all dark/saturated jewel tones, zero washed-out bright stops */
 body main .lamp .lamp-lit {
-  --rest: 0.82;
+  --rest: 0.88;
   background-image:
-    radial-gradient(circle clamp(140px, 17vw, 240px) at var(--at), #ffffff 0%, #e4d8ffeb 22%, #9774fc80 50%, transparent 78%),
-    radial-gradient(closest-side, #ffffffcc 0%, #dcd0ff85 32%, transparent 68%),
-    radial-gradient(closest-side, #ff6c64e6 0%, #ff766f8f 40%, #ff766f00 74%),
-    radial-gradient(closest-side, #2f8fffeb 0%, #429eff94 40%, #429eff00 74%),
-    radial-gradient(closest-side, #8b5cf6d9 0%, #7240c575 46%, transparent 80%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.14) 28%, transparent 50% 72%, rgba(255, 255, 255, 0.28) 90%, rgba(255, 255, 255, 0.62) 100%);
-  background-size: 100% 100%, 56% 185%, 68% 210%, 68% 210%, 65% 200%, 100% 1lh;
-  background-position: 0 0, 20% 25%, -30% 15%, 130% 85%, 50% 50%, 0 var(--pad);
-  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat-y;
+    radial-gradient(circle clamp(140px, 17vw, 240px) at var(--at), #3b1785 0%, #5b21b6d9 32%, #1d4ed888 60%, transparent 82%),
+    radial-gradient(closest-side, #241047e6 0%, #3b178599 42%, transparent 76%),
+    radial-gradient(closest-side, #b82246eb 0%, #c93250a6 42%, #c9325000 76%),
+    radial-gradient(closest-side, #124ec7eb 0%, #1d63e0a6 42%, #1d63e000 76%),
+    radial-gradient(closest-side, #5b21b6e0 0%, #4c1d9594 46%, transparent 80%);
+  background-size: 100% 100%, 58% 185%, 68% 210%, 68% 210%, 65% 200%;
+  background-position: 0 0, 20% 25%, -30% 15%, 130% 85%, 50% 50%;
+  background-repeat: no-repeat;
+  animation: liquid-gloss-bright 9s ease-in-out infinite alternate;
 }
 
+@keyframes liquid-gloss-bright {
+  0% { background-position: 0 0, -15% 25%, -30% 15%, 130% 85%, 75% 20%; }
+  35% { background-position: 0 0, 38% 72%, 22% 90%, 82% 10%, 30% 80%; }
+  70% { background-position: 0 0, 76% 24%, 78% 28%, 24% 72%, 68% 65%; }
+  100% { background-position: 0 0, 115% 68%, 125% 75%, -25% 20%, 20% 25%; }
+}
+
+/* Clean, restrained dark-tinted brand aura — keeps letter edges sharp on white */
 body main .lamp .lamp-bloom {
-  --rest: 0.34;
-  text-shadow: 0 0 0.1em rgba(151, 116, 252, 0.42), 0 0 0.26em rgba(151, 116, 252, 0.28);
+  --rest: 0.16;
+  text-shadow: 0 0 0.08em rgba(107, 56, 217, 0.34), 0 0 0.18em rgba(107, 56, 217, 0.2);
+}
+
+body main .lamp .lamp-bloom:is(.is-warm, .is-cool) {
+  --rest: 0.22;
 }
 
 body main .lamp .lamp-bloom.is-warm {
-  text-shadow: 0 0 0.12em rgba(255, 118, 111, 0.56), 0 0 0.28em rgba(255, 118, 111, 0.34);
+  text-shadow: 0 0 0.09em rgba(214, 61, 92, 0.36), 0 0 0.2em rgba(214, 61, 92, 0.2);
 }
 
 body main .lamp .lamp-bloom.is-cool {
-  text-shadow: 0 0 0.12em rgba(66, 158, 255, 0.56), 0 0 0.28em rgba(66, 158, 255, 0.34);
+  text-shadow: 0 0 0.09em rgba(29, 110, 232, 0.36), 0 0 0.2em rgba(29, 110, 232, 0.2);
 }
 
 body main .creative-intro .lamp-ink .muted-line {
-  -webkit-text-fill-color: #6d6884;
+  -webkit-text-fill-color: #5b5575;
 }
 
 /* Selected Work Full-Bleed Dark Showcase Slides keep luminous WHITE Liquid Glass */
@@ -302,7 +322,7 @@ body main .sw-scene {
 body main .sw-scene .sw-line,
 body main .sw-scene .sw-category,
 body main .sw-scene .sw-client span {
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 body main .sw-scene .lamp {
@@ -317,6 +337,9 @@ body main .sw-scene .lamp-ink {
   background-image:
     linear-gradient(180deg, #ffffff 0%, #f6f8ff 24%, #d4dbf0 52%, #eef2ff 78%, #ffffff 100%),
     linear-gradient(125deg, #fff0e8, #eae5fb 50%, #e2f0ff);
+  background-size: 100% 1lh, 100% 100%;
+  background-position: 0 0.12em, 0 0;
+  background-repeat: repeat-y, no-repeat;
 }
 
 body main .sw-scene .lamp .lamp-lit {
@@ -328,6 +351,10 @@ body main .sw-scene .lamp .lamp-lit {
     radial-gradient(closest-side, #6cc0ffeb 0%, #429eff94 38%, #429eff2e 68%, transparent 100%),
     radial-gradient(closest-side, #d7c4ff99 0%, #9774fc45 45%, transparent 80%),
     linear-gradient(180deg, #ffffffc8 0%, #ffffff48 26%, transparent 50% 68%, #ffffff52 88%, #ffffffc8 100%);
+  background-size: 100% 100%, 58% 185%, 68% 210%, 68% 210%, 65% 200%, 100% 1lh;
+  background-position: 0 0, 20% 25%, -30% 15%, 130% 85%, 50% 50%, 0 var(--pad);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat-y;
+  animation: liquid-gloss 9s ease-in-out infinite alternate;
 }
 
 body main .sw-scene .lamp .lamp-bloom {
@@ -345,17 +372,17 @@ body main .sw-scene .lamp .lamp-bloom.is-cool {
 
 /* --- Services Section --- */
 body main .service-section {
-  border-top: 1px solid rgba(17, 15, 26, 0.09);
+  border-top: 1px solid rgba(114, 64, 197, 0.11);
 }
 
 body main .service-card {
-  border-color: rgba(17, 15, 26, 0.09);
+  border-color: rgba(114, 64, 197, 0.11);
 }
 
 body main .service-card .service-go {
-  color: #110f1a;
-  background: rgba(255, 255, 255, 0.72);
-  border-color: rgba(17, 15, 26, 0.2);
+  color: #120e21;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(245, 241, 255, 0.88));
+  border-color: rgba(114, 64, 197, 0.24);
 }
 
 body main .service-card:hover .service-go {
@@ -365,78 +392,100 @@ body main .service-card:hover .service-go {
 }
 
 body main .service-card .service-detail-link {
-  color: #5b38d6;
+  color: #5b32d4;
 }
 
 body main .service-card:hover .service-detail-link {
-  color: #e8554e;
+  color: #d63d5c;
 }
 
 body main .service-images .service-image {
-  background: #f1eff7;
+  background: linear-gradient(145deg, #fff6f6, #f4f0ff 52%, #eef6ff);
   box-shadow: 0 18px 44px rgba(17, 13, 31, 0.08);
 }
 
 /* --- New Way / Creative Story --- */
 body main .creative-story .creative-canvas {
   background: #121318;
-  border: 1px solid rgba(17, 15, 26, 0.08);
+  border: 1px solid rgba(114, 64, 197, 0.14);
   box-shadow: 0 24px 58px rgba(17, 13, 31, 0.12);
 }
 
 body main .creative-chapter-label,
 body main .creative-chapter-label span,
 body main .creative-story-nav button {
-  color: #110f1a;
+  color: #0e0b18;
 }
 
 body main .creative-story-nav button {
-  border-color: rgba(17, 15, 26, 0.1);
+  border-color: rgba(114, 64, 197, 0.12);
 }
 
-/* --- Testimonials / Our Approach --- */
+/* --- Testimonials / Our Approach (CLEAN dark ink quote, ZERO ugly box gradient!) --- */
 body main .testimonials .testimonial-card {
-  background: rgba(255, 255, 255, 0.84);
-  border: 1px solid rgba(17, 15, 26, 0.08);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(248, 244, 255, 0.9) 55%, rgba(241, 248, 255, 0.94));
+  border: 1px solid rgba(114, 64, 197, 0.14);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  box-shadow: 0 24px 60px rgba(114, 64, 197, 0.08);
+  box-shadow: 0 24px 60px rgba(114, 64, 197, 0.09);
 }
 
 body main .testimonial-portrait {
-  background: #efedf6;
+  background: linear-gradient(145deg, #fff3f2, #f1ecff 54%, #eaf4ff);
 }
 
 body main .testimonial-services,
 body main .testimonial-services strong {
-  color: #7240c5;
+  color: #6b38d9;
+}
+
+/* Fix: completely strip any background-image rectangle from quote light layers */
+body main .testimonial-quote .lamp-rim {
+  display: none;
+}
+
+body main .testimonial-quote .lamp-ink {
+  background: none !important;
+  background-image: none !important;
+  -webkit-text-fill-color: currentColor;
 }
 
 body main .testimonial-quote .lamp-ink .approach-word {
-  color: #aba6bf;
+  color: #9e98b5;
+  -webkit-text-fill-color: currentColor;
+  transition: color 0.5s;
 }
 
 body main .testimonial-quote .lamp-ink .approach-word.is-lit {
-  color: #141024;
+  color: #140f24;
+  -webkit-text-fill-color: currentColor;
 }
 
 body main .testimonial-quote :is(.lamp-lit, .lamp-bloom) {
-  -webkit-text-fill-color: #6b3ee0;
+  --rest: 0;
+  background: none !important;
+  background-image: none !important;
+  animation: none !important;
+  -webkit-text-fill-color: #3f1c9e;
+}
+
+body main .testimonial-quote .lamp-bloom:is(.is-warm, .is-cool) {
+  display: none;
 }
 
 body main .testimonial-quote .lamp-bloom {
   -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 0.1em rgba(151, 116, 252, 0.35), 0 0 0.22em rgba(66, 158, 255, 0.22);
+  text-shadow: 0 0 0.08em rgba(107, 56, 217, 0.24), 0 0 0.16em rgba(29, 110, 232, 0.16);
 }
 
 body main .testimonial-author strong,
 body main .testimonial-author p b {
-  color: #110f1a;
+  color: #0e0b18;
 }
 
 /* --- Why Smapit Comparison Table --- */
 body main .why-section :is(.why-table-head, .why-row, .why-row:last-child) {
-  border-color: rgba(17, 15, 26, 0.1);
+  border-color: rgba(114, 64, 197, 0.12);
 }
 
 body main .why-section :is(
@@ -448,42 +497,42 @@ body main .why-section :is(
   .why-number,
   .why-head-others .why-head-title
 ) {
-  color: #5c5672;
+  color: #544e6b;
 }
 
 body main .why-table-head .why-head-smapit {
-  background: linear-gradient(125deg, rgba(255, 118, 111, 0.14), rgba(151, 116, 252, 0.18) 54%, rgba(66, 158, 255, 0.14));
-  border-inline: 1px solid rgba(151, 116, 252, 0.18);
+  background: linear-gradient(125deg, rgba(255, 118, 111, 0.16), rgba(151, 116, 252, 0.2) 54%, rgba(66, 158, 255, 0.16));
+  border-inline: 1px solid rgba(118, 68, 235, 0.2);
 }
 
 body main .why-head-smapit .why-head-title,
 body main .why-section .why-row-toggle,
 body main .why-section .why-mobile-brand,
 body main .why-section .why-result {
-  color: #110f1a;
+  color: #0e0b18;
 }
 
 body main .why-row .why-smapit-cell {
-  background: rgba(151, 116, 252, 0.055);
-  border-inline-color: rgba(151, 116, 252, 0.12);
+  background: linear-gradient(135deg, rgba(255, 118, 111, 0.045), rgba(151, 116, 252, 0.075) 55%, rgba(66, 158, 255, 0.055));
+  border-inline-color: rgba(118, 68, 235, 0.14);
 }
 
 body main .why-row.is-open .why-smapit-cell {
-  background: linear-gradient(135deg, rgba(255, 118, 111, 0.09), rgba(151, 116, 252, 0.13) 55%, rgba(66, 158, 255, 0.09));
+  background: linear-gradient(135deg, rgba(255, 118, 111, 0.11), rgba(151, 116, 252, 0.15) 55%, rgba(66, 158, 255, 0.11));
 }
 
 /* --- FAQ Section --- */
 body main .faq-shell .faq-item {
-  border-color: rgba(17, 15, 26, 0.1);
+  border-color: rgba(114, 64, 197, 0.12);
 }
 
 body main .faq-shell .faq-trigger {
-  color: #110f1a;
+  color: #0e0b18;
 }
 
 body main .faq-item .faq-number-box {
-  color: #6b3ee0;
-  background: rgba(151, 116, 252, 0.1);
+  color: #5b32d4;
+  background: var(--brand-gradient-soft);
 }
 
 body main .faq-shell .faq-item[data-open="true"] .faq-number-box {
@@ -493,21 +542,21 @@ body main .faq-shell .faq-item[data-open="true"] .faq-number-box {
 
 body main .faq-shell .faq-plus::before,
 body main .faq-shell .faq-plus::after {
-  background: #110f1a;
+  background: #0e0b18;
 }
 
-/* --- Contact Section on Bright White + Smapit Brand Blush/Violet/Blue Wash --- */
+/* --- Contact Section (Airy Smapit Brand Gradient Wash on White) --- */
 body main .contact-section {
   background:
     radial-gradient(62% 58% at 12% 38%, rgba(255, 118, 111, 0.14), transparent 72%),
     radial-gradient(58% 54% at 88% 24%, rgba(66, 158, 255, 0.14), transparent 72%),
-    radial-gradient(65% 60% at 48% 82%, rgba(151, 116, 252, 0.14), transparent 74%);
-  color: #110f1a;
-  border-top: 1px solid rgba(17, 15, 26, 0.08);
+    radial-gradient(65% 60% at 48% 82%, rgba(151, 116, 252, 0.15), transparent 74%);
+  color: #0e0b18;
+  border-top: 1px solid rgba(114, 64, 197, 0.11);
 }
 
 body main .contact-wave {
-  opacity: 0.12;
+  opacity: 0.11;
   filter: saturate(1.15);
 }
 
@@ -518,13 +567,13 @@ body main .contact-field label,
 body main .contact-hours-title,
 body main .contact-policy a,
 body main .contact-clock strong {
-  color: #110f1a;
+  color: #0e0b18;
 }
 
 body main .contact-email-link:hover,
 body main .contact-phone-link:hover,
 body main .contact-policy a:hover {
-  color: #7240c5;
+  color: #6b38d9;
 }
 
 body main .contact-summary p,
@@ -533,30 +582,30 @@ body main .contact-address,
 body main .contact-policy,
 body main .contact-hours-sub,
 body main .contact-clock {
-  color: #545068;
+  color: #4c4762;
 }
 
 body main .contact-input-wrap {
-  background: rgba(255, 255, 255, 0.86);
-  border: 1px solid rgba(17, 15, 26, 0.16);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(248, 245, 255, 0.88));
+  border: 1px solid rgba(114, 64, 197, 0.18);
   backdrop-filter: blur(12px);
 }
 
 body main .contact-input-wrap:hover {
-  border-color: rgba(114, 64, 197, 0.42);
+  border-color: rgba(114, 64, 197, 0.45);
 }
 
 body main .contact-input-wrap:focus-within {
-  border-color: #7240c5;
-  box-shadow: 0 0 0 3px rgba(151, 116, 252, 0.22);
+  border-color: #6b38d9;
+  box-shadow: 0 0 0 3px rgba(118, 68, 235, 0.2);
 }
 
 body main .contact-input-wrap :is(input, textarea) {
-  color: #110f1a;
+  color: #0e0b18;
 }
 
 body main .contact-input-wrap :is(input, textarea)::placeholder {
-  color: #827c98;
+  color: #7c7694;
 }
 
 body main .contact-demo-banner {
@@ -565,12 +614,12 @@ body main .contact-demo-banner {
   color: #065f46;
 }
 
-/* --- Primary CTA Buttons (Obsidian -> Smapit Brand Gradient on Hover) --- */
+/* --- Primary CTA Buttons (Dark Brand Sheen Gradient -> Full Smapit Gradient on Hover) --- */
 body main .project-button,
 body main .why-section .why-cta,
 body main .contact-section .contact-submit {
   color: #ffffff;
-  background: #110f1a;
+  background: var(--brand-gradient-dark);
   border: 0;
 }
 
@@ -590,75 +639,76 @@ body main .contact-section .contact-submit:hover {
   body :is(.faq-item, .why-row, .creative-story-nav button)::before {
     background: radial-gradient(
       circle 320px at var(--mx, 50%) var(--my, 50%),
-      rgba(151, 116, 252, 0.14),
+      rgba(151, 116, 252, 0.13),
       rgba(255, 118, 111, 0.08) 38%,
-      rgba(66, 158, 255, 0.05) 68%,
+      rgba(66, 158, 255, 0.06) 68%,
       transparent
     );
   }
 }
 
-/* --- Footer on Bright White --- */
+/* --- Footer (Subtle Smapit Brand Gradient Surface) --- */
 body .studio-end {
-  background: transparent;
-  color: #110f1a;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(246, 241, 255, 0.65) 55%, rgba(238, 246, 255, 0.72));
+  color: #0e0b18;
 }
 
 body .studio-end :is(.end-primary, .end-secondary) {
-  border-top-color: rgba(17, 15, 26, 0.1);
+  border-top-color: rgba(114, 64, 197, 0.12);
 }
 
 body .studio-end .end-secondary {
-  color: #5a556e;
+  color: #544e6b;
 }
 
 body .studio-end summary::after {
-  color: #7240c5;
+  color: #6b38d9;
 }
 
 body .studio-end .end-menu {
-  background: rgba(255, 255, 255, 0.96);
-  color: #110f1a;
-  border-color: rgba(17, 15, 26, 0.12);
+  background: linear-gradient(160deg, #ffffff, #f8f5ff 60%, #f1f7ff);
+  color: #0e0b18;
+  border-color: rgba(114, 64, 197, 0.15);
   box-shadow: 0 16px 38px rgba(17, 13, 31, 0.12);
 }
 
 body .studio-end :is(a, summary):hover {
-  color: #7240c5;
+  color: #6b38d9;
   text-shadow: none;
 }
 
-/* --- Floating Controls & Ask Smapit Assistant on Bright White --- */
+/* --- Floating Controls & Ask Smapit Assistant --- */
 body :is(.floating-menu-toggle, .back-to-top) {
-  color: #110f1a;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(17, 15, 26, 0.12);
+  color: #0e0b18;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(246, 242, 255, 0.9));
+  border: 1px solid rgba(114, 64, 197, 0.18);
   box-shadow: 0 8px 24px rgba(17, 13, 31, 0.1);
 }
 
 body :is(.floating-menu-toggle, .back-to-top):hover {
-  color: #7240c5;
-  border-color: rgba(151, 116, 252, 0.45);
+  color: #ffffff;
+  background: var(--brand-gradient);
+  border-color: transparent;
 }
 
 body .ask-launch {
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(17, 15, 26, 0.12);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(245, 240, 255, 0.92));
+  border: 1px solid rgba(114, 64, 197, 0.2);
   box-shadow: 0 10px 26px rgba(114, 64, 197, 0.14);
 }
 
 body .ask-launch::before {
-  border-color: rgba(151, 116, 252, 0.35);
+  border-color: rgba(118, 68, 235, 0.35);
 }
 
 body .orb {
-  background: #f6f4fc;
+  background: linear-gradient(145deg, #ffffff, #efeaff);
   box-shadow: inset 0 0 0 1px rgba(114, 64, 197, 0.22);
 }
 
 body .ask-tip {
-  background: rgba(255, 255, 255, 0.94);
-  color: #110f1a;
-  border: 1px solid rgba(17, 15, 26, 0.1);
+  background: linear-gradient(145deg, #ffffff, #f6f2ff);
+  color: #0e0b18;
+  border: 1px solid rgba(114, 64, 197, 0.16);
   box-shadow: 0 10px 28px rgba(17, 13, 31, 0.1);
 }
