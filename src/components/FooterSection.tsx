@@ -8,7 +8,7 @@ export function FooterSection() {
   return (
     <footer id="footer" className="studio-end">
       <div className="end-primary">
-        <a href="#top"><img src={ASSETS.logos.white} width="106" height="24" alt="Smapit"/></a>
+        <a href="#top"><img src={ASSETS.logos.black} width="106" height="24" alt="Smapit"/></a>
         <nav aria-label="Footer navigation">
           <a href="#portfolio">Work</a><a href="#services">Services</a>
           <a href="#who-we-are">About</a><a href="#contact">Contact</a>

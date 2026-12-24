@@ -4,23 +4,24 @@ import { useEffect, useRef } from "react";
 import { ease, mix, onTick } from "@/lib/loop";
 
 /**
- * Brand gradients from the Smapit board as slow light behind the page:
- * violet leads, coral and blue support it on the #131416 base.
+ * Brand gradients from the Smapit board as soft luminous washes on a bright
+ * gallery-white (#fcfcfe) canvas: violet leads, coral, electric blue and
+ * magenta support it around the edges of each section.
  * Each stage is [x, y, strength] for violet, coral, blue and magenta.
  */
 type Light = [number, number, number];
 type Stage = [Light, Light, Light, Light];
 const STAGES: Record<string, Stage> = {
-  top: [[0.5, 1.1, 0.3], [0.1, 1.1, 0.1], [0.95, 1, 0.2], [0, 1.2, 0]],
-  clients: [[0.6, 1, 0.36], [0.05, 0.9, 0.14], [1, 0.2, 0.25], [0, 1, 0]],
-  "who-we-are": [[0.12, 0.72, 0.62], [0.98, 0.9, 0.34], [0.74, 0.02, 0.38], [1.02, 0.5, 0.18]],
-  services: [[0.08, 0.6, 0.6], [0.02, 1.08, 0.24], [0.4, -0.05, 0.36], [-0.05, 0.9, 0.12]],
-  "new-way": [[0.8, 0.28, 0.42], [0.02, 1.04, 0.22], [0.36, 0.02, 0.34], [0, 0.9, 0.1]],
-  portfolio: [[0.9, 0.05, 0.42], [0.2, 0, 0.18], [0.5, 1, 0.2], [0, 0, 0]],
-  reviews: [[0.04, 0.12, 0.44], [0.98, 0.86, 0.42], [0.6, 0, 0.18], [1.02, 0.6, 0.24]],
-  "why-smapit": [[0.52, 0.02, 0.5], [0.02, 0.9, 0.12], [0.98, 0.9, 0.4], [0, 1, 0]],
-  faq: [[0.04, 0.72, 0.52], [0.3, 1.1, 0.24], [0.98, 0.06, 0.34], [0, 1, 0.1]],
-  contact: [[0.22, 0.1, 0.78], [0.02, 0.62, 0.6], [0.98, 0.18, 0.44], [1, 0.95, 0.5]],
+  top: [[0.5, 1.05, 0.42], [0.08, 1.05, 0.28], [0.94, 0.96, 0.34], [0, 1.2, 0]],
+  clients: [[0.6, 0.95, 0.46], [0.06, 0.85, 0.28], [0.98, 0.18, 0.36], [0, 1, 0]],
+  "who-we-are": [[0.12, 0.7, 0.68], [0.96, 0.88, 0.48], [0.76, 0.04, 0.48], [1.0, 0.48, 0.26]],
+  services: [[0.08, 0.58, 0.64], [0.02, 1.04, 0.38], [0.42, -0.02, 0.44], [-0.04, 0.86, 0.22]],
+  "new-way": [[0.82, 0.26, 0.54], [0.04, 1.02, 0.36], [0.36, 0.04, 0.44], [0, 0.9, 0.18]],
+  portfolio: [[0.9, 0.06, 0.5], [0.18, 0.04, 0.32], [0.52, 0.98, 0.34], [0, 0, 0]],
+  reviews: [[0.06, 0.14, 0.56], [0.96, 0.84, 0.52], [0.62, 0.02, 0.32], [1.0, 0.58, 0.32]],
+  "why-smapit": [[0.52, 0.04, 0.58], [0.04, 0.88, 0.28], [0.96, 0.88, 0.5], [0, 1, 0]],
+  faq: [[0.06, 0.72, 0.6], [0.3, 1.06, 0.36], [0.96, 0.08, 0.44], [0, 1, 0.18]],
+  contact: [[0.2, 0.12, 0.8], [0.04, 0.64, 0.68], [0.96, 0.2, 0.56], [0.98, 0.92, 0.52]],
 };
 
 const vertex = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
@@ -37,22 +38,26 @@ float pool(vec2 p,vec3 a,float r){
 void main(){
   vec2 p=gl_FragCoord.xy/size.y;p.y=1.-p.y;
   vec2 q=p;
-  // Fold the light softly, like the mesh gradients on the board.
+  // Fold the brand washes softly, like Smapit's mesh gradients.
   q+=.075*vec2(sin(p.y*3.1+time*.17),cos(p.x*2.7-time*.13));
   q+=.035*vec2(cos(p.y*5.3-time*.11+q.x*2.),sin(p.x*4.6+time*.15));
-  vec3 c=vec3(.0745,.0784,.0863),base=c;
-  // Kept low: the page stays charcoal, the colour only glows at its edges.
-  c+=vec3(.46,.29,.86)*pool(q,l[0],.54)*.30;
-  c+=vec3(.93,.43,.40)*pool(q,l[1],.44)*.24;
-  c+=vec3(.02,.33,.70)*pool(q,l[2],.52)*.30;
-  c+=vec3(.70,.08,.40)*pool(q,l[3],.40)*.26;
-  // Narrow screens hold every pool at once, so each one counts for less.
-  c=mix(base,c,mix(.5,1.,smoothstep(.5,1.4,size.x/size.y)));
+  vec3 base=vec3(.988,.988,.996);
+  vec3 c=base;
+  // Smapit brand palette blended cleanly onto bright gallery white:
+  // Violet #8f6bf5, Coral #ff766f, Electric Blue #429eff, Magenta #e0559c.
+  c=mix(c,vec3(.62,.48,.98),clamp(pool(q,l[0],.58)*.26,0.,.36));
+  c=mix(c,vec3(1.0,.52,.49),clamp(pool(q,l[1],.48)*.23,0.,.32));
+  c=mix(c,vec3(.30,.64,1.0),clamp(pool(q,l[2],.56)*.22,0.,.30));
+  c=mix(c,vec3(.92,.40,.68),clamp(pool(q,l[3],.44)*.19,0.,.26));
+  // Narrow screens hold every pool at once, so keep the canvas airy.
+  c=mix(base,c,mix(.58,1.,smoothstep(.5,1.4,size.x/size.y)));
   vec2 d=p-lamp/size.y;
   float r=dot(d,d);
-  c+=power*(vec3(.40,.31,.72)*.13*exp(-r/.085)+vec3(.72,.62,.95)*.045*exp(-r/.014));
-  // A little noise keeps the long gradients free of bands.
-  c+=(hash(gl_FragCoord.xy+fract(time))-.5)/110.;
+  // Soft prismatic cursor shimmer on white.
+  c=mix(c,vec3(.66,.54,1.0),clamp(power*.10*exp(-r/.075),0.,.14));
+  c=mix(c,vec3(1.0,.99,1.0),clamp(power*.22*exp(-r/.012),0.,.25));
+  // Fine dither keeps long bright gradients free of banding.
+  c+=(hash(gl_FragCoord.xy+fract(time))-.5)/160.;
   gl_FragColor=vec4(c,1.);
 }`;
 

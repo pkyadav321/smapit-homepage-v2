@@ -1,0 +1,664 @@
+/* Bright Gallery White Theme with Smapit Brand Gradients
+   Brand palette: Violet #7240C5 / #9774FC, Coral #FF766F / #FF9993,
+   Electric Blue #429EFF, Magenta #E0559C on luminous white #FCFCFE.
+   Loaded last in globals.css. */
+
+html:root {
+  background: #fcfcfe;
+  color: #110f1a;
+}
+
+body {
+  --night: #fcfcfe;
+  --dark-section: #fcfcfe;
+  --light-section: #f5f4fa;
+  --sub: #524d66;
+  --line: rgba(17, 15, 26, 0.1);
+  --line-soft: rgba(17, 15, 26, 0.06);
+  --line-light: rgba(17, 15, 26, 0.1);
+  --line-light-soft: rgba(17, 15, 26, 0.06);
+  --key: #110f1a;
+  --brand-gradient: linear-gradient(115deg, #ff766f 0%, #9774fc 52%, #429eff 100%);
+  background: transparent;
+  color: #110f1a;
+}
+
+/* --- Header: Frosted Bright White Glass --- */
+body .site-header {
+  background: rgba(255, 255, 255, 0.8);
+  color: #110f1a;
+  text-shadow: none;
+  border-bottom: 1px solid rgba(17, 15, 26, 0.08);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+}
+
+body .site-header::before {
+  display: none;
+}
+
+body .brand-logo-img {
+  filter: none;
+}
+
+body .site-header .brand-tag {
+  color: #5c5672;
+}
+
+body .site-header :is(.nav-link, .menu-toggle, .region-toggle) {
+  color: #1a1726;
+  border-color: rgba(17, 15, 26, 0.14);
+}
+
+body .site-header :is(.nav-link, .menu-toggle, .region-toggle):hover,
+body .site-header .is-open > .nav-link {
+  color: #7240c5;
+  text-shadow: 0 0 12px rgba(151, 116, 252, 0.3);
+}
+
+/* Mega panel & dropdowns on bright white */
+body .mega-panel {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.97), rgba(249, 247, 255, 0.96) 55%, rgba(244, 249, 255, 0.97));
+  color: #110f1a;
+  border-color: rgba(17, 15, 26, 0.1);
+  box-shadow: 0 24px 64px rgba(17, 13, 31, 0.12);
+}
+
+body .mega-panel :is(.mega-kicker, .mega-kicker a, .mega-list b, .mega-list small, .mega-list i) {
+  color: #524d66;
+}
+
+body .mega-panel .mega-list a,
+body .mega-panel .mega-list strong {
+  color: #110f1a;
+}
+
+body .mega-panel .mega-list li {
+  border-color: rgba(17, 15, 26, 0.09);
+}
+
+body .mega-feature {
+  background: linear-gradient(135deg, #fff5f4, #f4f0ff 54%, #eef6ff);
+  color: #110f1a;
+  border: 1px solid rgba(151, 116, 252, 0.18);
+}
+
+body .mega-feature span {
+  color: #524d66;
+}
+
+body .mega-feature em i {
+  color: #7240c5;
+}
+
+body .region-dropdown {
+  background: rgba(255, 255, 255, 0.96);
+  color: #110f1a;
+  border-color: rgba(17, 15, 26, 0.12);
+  box-shadow: 0 16px 36px rgba(17, 13, 31, 0.12);
+}
+
+body .region-dropdown a {
+  color: #1a1726;
+}
+
+body .region-dropdown a:hover {
+  background: rgba(151, 116, 252, 0.08);
+  color: #7240c5;
+}
+
+/* Mobile / slide-over menu */
+body .smenu-panel {
+  background: linear-gradient(155deg, #ffffff, #f8f5ff 55%, #f2f8ff);
+  color: #110f1a;
+}
+
+body .smenu-panel :is(a, button) {
+  color: #110f1a;
+}
+
+/* --- Hero Actions & Bright Liquid Glass Start-a-Project CTA --- */
+body .hero,
+body .hero .hero-actions {
+  color: #110f1a;
+}
+
+body .hero .reel-stage {
+  background: #f2f1f7;
+}
+
+body .market-names {
+  color: #2d293e;
+}
+
+body .market-names span:hover {
+  color: #7240c5;
+  text-shadow: 0 0 12px rgba(151, 116, 252, 0.28);
+}
+
+body .hero-cta-wrap::before {
+  background: var(--brand-gradient);
+  filter: blur(18px);
+  opacity: 0.44;
+}
+
+body .hero-cta-wrap:has(:hover)::before {
+  opacity: 0.72;
+}
+
+body .studio-cta {
+  color: #110f1a;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(248, 245, 255, 0.86) 52%, rgba(239, 247, 255, 0.92));
+  border: 1px solid rgba(151, 116, 252, 0.28);
+  box-shadow:
+    inset 0 1px 1px #ffffff,
+    inset 0 -2px 4px rgba(114, 64, 197, 0.08),
+    0 10px 26px rgba(114, 64, 197, 0.14);
+}
+
+body .studio-cta::before {
+  background:
+    radial-gradient(ellipse 68% 150% at var(--mx, 12%) var(--my, 0%), rgba(255, 255, 255, 0.9), transparent 65%),
+    linear-gradient(112deg, transparent 25%, rgba(255, 255, 255, 0.75) 46%, transparent 60%) 120% 0 / 300% 100%;
+  opacity: 0.72;
+}
+
+body .studio-cta::after {
+  background: linear-gradient(125deg, #ff8f88, #9774fc 48%, #429eff);
+  opacity: 0.72;
+}
+
+body .studio-cta span {
+  color: #5f38d6;
+  filter: drop-shadow(0 0 6px rgba(151, 116, 252, 0.35));
+}
+
+/* --- Shared Bright Sections & Ink --- */
+body :is(.hero, .about, .service-section, .testimonials, .faq-shell, .why-section, .creative-story, .sw) {
+  color: #110f1a;
+}
+
+body main :is(.clients-section, .about, .service-section, .sw, .testimonials, .why-section, .faq-shell, .contact-section) {
+  background-color: transparent;
+  color: #110f1a;
+}
+
+body main .section-label-text,
+body main .service-card .service-counter {
+  color: #7240c5;
+}
+
+body main :is(
+  .services-summary,
+  .services-copy,
+  .service-description p,
+  .sw-head-row p,
+  .testimonials-summary,
+  .testimonial-author p,
+  .why-heading p,
+  .why-detail,
+  .why-bottom p,
+  .why-other-cell p,
+  .faq-summary,
+  .faq-copy,
+  .faq-answer,
+  .about-quote,
+  .creative-body,
+  .creative-nav-description
+) {
+  color: #504b64;
+}
+
+/* --- Client Logo Strip (Dark crisp marks on white) --- */
+body main .clients-section {
+  border-bottom: 1px solid rgba(17, 15, 26, 0.08);
+}
+
+body .clients-section .clients-motion {
+  color: #5a5470;
+}
+
+body .clients-section .clients-motion:hover {
+  color: #7240c5;
+}
+
+body :is(.client-mark, .testimonial-logo-panel) img {
+  filter: brightness(0);
+  opacity: 0.76;
+}
+
+body :is(.client-mark, .testimonial-logo-panel) img[data-tone="keep"] {
+  filter: grayscale(1) contrast(1.15);
+  opacity: 0.84;
+}
+
+body :is(.client-mark, .testimonial-logo-panel) img[data-tone="invert"] {
+  filter: brightness(0);
+  opacity: 0.78;
+}
+
+/* --- Glossy Headings on Bright White: Obsidian-Crystal + Flowing Smapit Brand Liquid --- */
+body main .lamp {
+  color: #141024;
+  -webkit-text-fill-color: currentColor;
+}
+
+body main .lamp .lamp-rim {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.92), 0 8px 20px rgba(114, 64, 197, 0.14);
+}
+
+body main .lamp-ink {
+  background-image:
+    linear-gradient(
+      180deg,
+      #141024 0%,
+      #221a3d 28%,
+      #342859 52%,
+      #1e1736 78%,
+      #141024 100%
+    ),
+    linear-gradient(125deg, #2b1830, #1f163b 50%, #14223d);
+  background-size: 100% 1lh, 100% 100%;
+  background-position: 0 0.12em, 0 0;
+  background-repeat: repeat-y, no-repeat;
+}
+
+body main .lamp .lamp-lit {
+  --rest: 0.82;
+  background-image:
+    radial-gradient(circle clamp(140px, 17vw, 240px) at var(--at), #ffffff 0%, #e4d8ffeb 22%, #9774fc80 50%, transparent 78%),
+    radial-gradient(closest-side, #ffffffcc 0%, #dcd0ff85 32%, transparent 68%),
+    radial-gradient(closest-side, #ff6c64e6 0%, #ff766f8f 40%, #ff766f00 74%),
+    radial-gradient(closest-side, #2f8fffeb 0%, #429eff94 40%, #429eff00 74%),
+    radial-gradient(closest-side, #8b5cf6d9 0%, #7240c575 46%, transparent 80%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.14) 28%, transparent 50% 72%, rgba(255, 255, 255, 0.28) 90%, rgba(255, 255, 255, 0.62) 100%);
+  background-size: 100% 100%, 56% 185%, 68% 210%, 68% 210%, 65% 200%, 100% 1lh;
+  background-position: 0 0, 20% 25%, -30% 15%, 130% 85%, 50% 50%, 0 var(--pad);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat-y;
+}
+
+body main .lamp .lamp-bloom {
+  --rest: 0.34;
+  text-shadow: 0 0 0.1em rgba(151, 116, 252, 0.42), 0 0 0.26em rgba(151, 116, 252, 0.28);
+}
+
+body main .lamp .lamp-bloom.is-warm {
+  text-shadow: 0 0 0.12em rgba(255, 118, 111, 0.56), 0 0 0.28em rgba(255, 118, 111, 0.34);
+}
+
+body main .lamp .lamp-bloom.is-cool {
+  text-shadow: 0 0 0.12em rgba(66, 158, 255, 0.56), 0 0 0.28em rgba(66, 158, 255, 0.34);
+}
+
+body main .creative-intro .lamp-ink .muted-line {
+  -webkit-text-fill-color: #6d6884;
+}
+
+/* Selected Work Full-Bleed Dark Showcase Slides keep luminous WHITE Liquid Glass */
+body main .sw-scene {
+  color: #ffffff;
+}
+
+body main .sw-scene .sw-line,
+body main .sw-scene .sw-category,
+body main .sw-scene .sw-client span {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+body main .sw-scene .lamp {
+  color: #f4f6ff;
+}
+
+body main .sw-scene .lamp .lamp-rim {
+  text-shadow: 0 -1px 0 #ffffffd9, 0 1px 0.5px #ffffff38, 0 4px 12px #04041580;
+}
+
+body main .sw-scene .lamp-ink {
+  background-image:
+    linear-gradient(180deg, #ffffff 0%, #f6f8ff 24%, #d4dbf0 52%, #eef2ff 78%, #ffffff 100%),
+    linear-gradient(125deg, #fff0e8, #eae5fb 50%, #e2f0ff);
+}
+
+body main .sw-scene .lamp .lamp-lit {
+  --rest: 0.84;
+  background-image:
+    radial-gradient(circle clamp(140px, 17vw, 240px) at var(--at), #ffffff 0%, #ffffffeb 24%, #e8f2ff6b 52%, transparent 78%),
+    radial-gradient(closest-side, #ffffff 0%, #ffffffe6 32%, #ffffff59 62%, transparent 100%),
+    radial-gradient(closest-side, #ff8f88e6 0%, #ff766f8f 38%, #ff766f26 68%, transparent 100%),
+    radial-gradient(closest-side, #6cc0ffeb 0%, #429eff94 38%, #429eff2e 68%, transparent 100%),
+    radial-gradient(closest-side, #d7c4ff99 0%, #9774fc45 45%, transparent 80%),
+    linear-gradient(180deg, #ffffffc8 0%, #ffffff48 26%, transparent 50% 68%, #ffffff52 88%, #ffffffc8 100%);
+}
+
+body main .sw-scene .lamp .lamp-bloom {
+  --rest: 0.38;
+  text-shadow: 0 0 0.08em #ffffffad, 0 0 0.2em #b69bffba, 0 0 0.36em #9774fc80;
+}
+
+body main .sw-scene .lamp .lamp-bloom.is-warm {
+  text-shadow: 0 0 0.12em #ff9c94f0, 0 0 0.28em #ff766fc7;
+}
+
+body main .sw-scene .lamp .lamp-bloom.is-cool {
+  text-shadow: 0 0 0.12em #7ec7fff0, 0 0 0.28em #429effc7;
+}
+
+/* --- Services Section --- */
+body main .service-section {
+  border-top: 1px solid rgba(17, 15, 26, 0.09);
+}
+
+body main .service-card {
+  border-color: rgba(17, 15, 26, 0.09);
+}
+
+body main .service-card .service-go {
+  color: #110f1a;
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(17, 15, 26, 0.2);
+}
+
+body main .service-card:hover .service-go {
+  background: var(--brand-gradient);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+body main .service-card .service-detail-link {
+  color: #5b38d6;
+}
+
+body main .service-card:hover .service-detail-link {
+  color: #e8554e;
+}
+
+body main .service-images .service-image {
+  background: #f1eff7;
+  box-shadow: 0 18px 44px rgba(17, 13, 31, 0.08);
+}
+
+/* --- New Way / Creative Story --- */
+body main .creative-story .creative-canvas {
+  background: #121318;
+  border: 1px solid rgba(17, 15, 26, 0.08);
+  box-shadow: 0 24px 58px rgba(17, 13, 31, 0.12);
+}
+
+body main .creative-chapter-label,
+body main .creative-chapter-label span,
+body main .creative-story-nav button {
+  color: #110f1a;
+}
+
+body main .creative-story-nav button {
+  border-color: rgba(17, 15, 26, 0.1);
+}
+
+/* --- Testimonials / Our Approach --- */
+body main .testimonials .testimonial-card {
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(17, 15, 26, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 24px 60px rgba(114, 64, 197, 0.08);
+}
+
+body main .testimonial-portrait {
+  background: #efedf6;
+}
+
+body main .testimonial-services,
+body main .testimonial-services strong {
+  color: #7240c5;
+}
+
+body main .testimonial-quote .lamp-ink .approach-word {
+  color: #aba6bf;
+}
+
+body main .testimonial-quote .lamp-ink .approach-word.is-lit {
+  color: #141024;
+}
+
+body main .testimonial-quote :is(.lamp-lit, .lamp-bloom) {
+  -webkit-text-fill-color: #6b3ee0;
+}
+
+body main .testimonial-quote .lamp-bloom {
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 0.1em rgba(151, 116, 252, 0.35), 0 0 0.22em rgba(66, 158, 255, 0.22);
+}
+
+body main .testimonial-author strong,
+body main .testimonial-author p b {
+  color: #110f1a;
+}
+
+/* --- Why Smapit Comparison Table --- */
+body main .why-section :is(.why-table-head, .why-row, .why-row:last-child) {
+  border-color: rgba(17, 15, 26, 0.1);
+}
+
+body main .why-section :is(
+  .why-head-title,
+  .why-head-sub,
+  .why-other-cell .why-mobile-brand,
+  .why-table-head > div:first-child,
+  .why-plus,
+  .why-number,
+  .why-head-others .why-head-title
+) {
+  color: #5c5672;
+}
+
+body main .why-table-head .why-head-smapit {
+  background: linear-gradient(125deg, rgba(255, 118, 111, 0.14), rgba(151, 116, 252, 0.18) 54%, rgba(66, 158, 255, 0.14));
+  border-inline: 1px solid rgba(151, 116, 252, 0.18);
+}
+
+body main .why-head-smapit .why-head-title,
+body main .why-section .why-row-toggle,
+body main .why-section .why-mobile-brand,
+body main .why-section .why-result {
+  color: #110f1a;
+}
+
+body main .why-row .why-smapit-cell {
+  background: rgba(151, 116, 252, 0.055);
+  border-inline-color: rgba(151, 116, 252, 0.12);
+}
+
+body main .why-row.is-open .why-smapit-cell {
+  background: linear-gradient(135deg, rgba(255, 118, 111, 0.09), rgba(151, 116, 252, 0.13) 55%, rgba(66, 158, 255, 0.09));
+}
+
+/* --- FAQ Section --- */
+body main .faq-shell .faq-item {
+  border-color: rgba(17, 15, 26, 0.1);
+}
+
+body main .faq-shell .faq-trigger {
+  color: #110f1a;
+}
+
+body main .faq-item .faq-number-box {
+  color: #6b3ee0;
+  background: rgba(151, 116, 252, 0.1);
+}
+
+body main .faq-shell .faq-item[data-open="true"] .faq-number-box {
+  background: var(--brand-gradient);
+  color: #ffffff;
+}
+
+body main .faq-shell .faq-plus::before,
+body main .faq-shell .faq-plus::after {
+  background: #110f1a;
+}
+
+/* --- Contact Section on Bright White + Smapit Brand Blush/Violet/Blue Wash --- */
+body main .contact-section {
+  background:
+    radial-gradient(62% 58% at 12% 38%, rgba(255, 118, 111, 0.14), transparent 72%),
+    radial-gradient(58% 54% at 88% 24%, rgba(66, 158, 255, 0.14), transparent 72%),
+    radial-gradient(65% 60% at 48% 82%, rgba(151, 116, 252, 0.14), transparent 74%);
+  color: #110f1a;
+  border-top: 1px solid rgba(17, 15, 26, 0.08);
+}
+
+body main .contact-wave {
+  opacity: 0.12;
+  filter: saturate(1.15);
+}
+
+body main .contact-heading,
+body main .contact-email-link,
+body main .contact-phone-link,
+body main .contact-field label,
+body main .contact-hours-title,
+body main .contact-policy a,
+body main .contact-clock strong {
+  color: #110f1a;
+}
+
+body main .contact-email-link:hover,
+body main .contact-phone-link:hover,
+body main .contact-policy a:hover {
+  color: #7240c5;
+}
+
+body main .contact-summary p,
+body main .contact-micro,
+body main .contact-address,
+body main .contact-policy,
+body main .contact-hours-sub,
+body main .contact-clock {
+  color: #545068;
+}
+
+body main .contact-input-wrap {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(17, 15, 26, 0.16);
+  backdrop-filter: blur(12px);
+}
+
+body main .contact-input-wrap:hover {
+  border-color: rgba(114, 64, 197, 0.42);
+}
+
+body main .contact-input-wrap:focus-within {
+  border-color: #7240c5;
+  box-shadow: 0 0 0 3px rgba(151, 116, 252, 0.22);
+}
+
+body main .contact-input-wrap :is(input, textarea) {
+  color: #110f1a;
+}
+
+body main .contact-input-wrap :is(input, textarea)::placeholder {
+  color: #827c98;
+}
+
+body main .contact-demo-banner {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #065f46;
+}
+
+/* --- Primary CTA Buttons (Obsidian -> Smapit Brand Gradient on Hover) --- */
+body main .project-button,
+body main .why-section .why-cta,
+body main .contact-section .contact-submit {
+  color: #ffffff;
+  background: #110f1a;
+  border: 0;
+}
+
+body main .project-button::before {
+  background: var(--brand-gradient);
+}
+
+body main .project-button:hover,
+body main .why-section .why-cta:hover,
+body main .contact-section .contact-submit:hover {
+  color: #ffffff;
+  background: var(--brand-gradient);
+}
+
+/* --- Interactive Row Glow on White --- */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body :is(.faq-item, .why-row, .creative-story-nav button)::before {
+    background: radial-gradient(
+      circle 320px at var(--mx, 50%) var(--my, 50%),
+      rgba(151, 116, 252, 0.14),
+      rgba(255, 118, 111, 0.08) 38%,
+      rgba(66, 158, 255, 0.05) 68%,
+      transparent
+    );
+  }
+}
+
+/* --- Footer on Bright White --- */
+body .studio-end {
+  background: transparent;
+  color: #110f1a;
+}
+
+body .studio-end :is(.end-primary, .end-secondary) {
+  border-top-color: rgba(17, 15, 26, 0.1);
+}
+
+body .studio-end .end-secondary {
+  color: #5a556e;
+}
+
+body .studio-end summary::after {
+  color: #7240c5;
+}
+
+body .studio-end .end-menu {
+  background: rgba(255, 255, 255, 0.96);
+  color: #110f1a;
+  border-color: rgba(17, 15, 26, 0.12);
+  box-shadow: 0 16px 38px rgba(17, 13, 31, 0.12);
+}
+
+body .studio-end :is(a, summary):hover {
+  color: #7240c5;
+  text-shadow: none;
+}
+
+/* --- Floating Controls & Ask Smapit Assistant on Bright White --- */
+body :is(.floating-menu-toggle, .back-to-top) {
+  color: #110f1a;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(17, 15, 26, 0.12);
+  box-shadow: 0 8px 24px rgba(17, 13, 31, 0.1);
+}
+
+body :is(.floating-menu-toggle, .back-to-top):hover {
+  color: #7240c5;
+  border-color: rgba(151, 116, 252, 0.45);
+}
+
+body .ask-launch {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(17, 15, 26, 0.12);
+  box-shadow: 0 10px 26px rgba(114, 64, 197, 0.14);
+}
+
+body .ask-launch::before {
+  border-color: rgba(151, 116, 252, 0.35);
+}
+
+body .orb {
+  background: #f6f4fc;
+  box-shadow: inset 0 0 0 1px rgba(114, 64, 197, 0.22);
+}
+
+body .ask-tip {
+  background: rgba(255, 255, 255, 0.94);
+  color: #110f1a;
+  border: 1px solid rgba(17, 15, 26, 0.1);
+  box-shadow: 0 10px 28px rgba(17, 13, 31, 0.1);
+}

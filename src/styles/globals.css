@@ -5,6 +5,7 @@
 @import "./direction.css";
 @import "./motion.css";
 @import "./light.css";
+@import "./bright.css";
 
 :root {
   --gutter: 20px;
