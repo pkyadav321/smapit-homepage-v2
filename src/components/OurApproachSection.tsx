@@ -7,7 +7,6 @@ import { ASSETS } from "@/config/assets";
 import { CONTENT } from "@/config/content";
 import { Glow } from "./Glow";
 import { Relief } from "./Relief";
-import { SectionMark } from "./SectionMark";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -49,10 +48,6 @@ export function OurApproachSection() {
 
       <div className="testimonials-title">
         <div className="testimonials-intro">
-          <div className="testimonials-label">
-            <SectionMark variant="bars" />
-            <span className="section-label-text">{approach.label}</span>
-          </div>
           <p className="testimonials-summary">{approach.subcopy}</p>
         </div>
 
@@ -101,7 +96,6 @@ export function OurApproachSection() {
                   {approach.authorSubPrefix} {approach.authorSubBy} <b>{approach.authorSubBrand}</b>
                 </p>
               </div>
-              <span className="testimonial-client-badge">{approach.badgeRight}</span>
             </div>
           </div>
         </div>

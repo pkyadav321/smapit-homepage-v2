@@ -6,7 +6,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CONTENT } from "@/config/content";
 import { ease, glideTo, later, onTick } from "@/lib/loop";
 import { Glow } from "./Glow";
-import { SectionMark } from "./SectionMark";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -111,10 +110,6 @@ export function SelectedWorkSection() {
   return (
     <section id="portfolio" className="sw" data-sw-pinned="true">
       <div className="sw-head">
-        <p className="sw-label">
-          <SectionMark variant="chevrons" />
-          <span className="section-label-text">{sw.label}</span>
-        </p>
 
         <div className="sw-head-row">
           <Glow>{sw.title}</Glow>
@@ -166,10 +161,6 @@ export function SelectedWorkSection() {
                   )}
                 </div>
 
-                <p className="sw-category">
-                  <b>{slide.num}</b>
-                  <span>{slide.category}</span>
-                </p>
 
                 <Glow as="h3" className="sw-title">{slide.title}</Glow>
                 <p className="sw-line">{slide.description}</p>

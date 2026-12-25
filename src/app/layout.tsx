@@ -4,24 +4,12 @@ import { CONTENT } from "@/config/content";
 import { getThemeCssVariables, THEME } from "@/config/theme";
 import "@/styles/globals.css";
 
-const fontFaceCss = `@font-face {
-  font-family: "Urbanist";
-  src:
-    url("${THEME.fontFiles.urbanist}") format("truetype-variations"),
-    url("${THEME.fontFiles.urbanist}") format("truetype");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Urbanist";
-  src:
-    url("${THEME.fontFiles.urbanistItalic}") format("truetype-variations"),
-    url("${THEME.fontFiles.urbanistItalic}") format("truetype");
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}`;
+const fontFaceCss = THEME.fontFiles
+  .map(
+    ([family, weight, file]) =>
+      `@font-face{font-family:"${family}";font-weight:${weight};font-style:normal;font-display:swap;src:url("${withBasePath(`/assets/fonts/${file}`)}")}`
+  )
+  .join("");
 
 export const metadata: Metadata = {
   title: CONTENT.meta.title,

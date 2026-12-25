@@ -9,8 +9,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [activeMega, setActiveMega] = useState<"services" | "industries" | null>(null);
   const [hoveredServiceIdx, setHoveredServiceIdx] = useState(0);
-  const [regionOpen, setRegionOpen] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+    const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -34,7 +33,6 @@ export function Header() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setActiveMega(null);
-        setRegionOpen(false);
         setMenuOpen(false);
       }
     };
@@ -45,27 +43,7 @@ export function Header() {
   const servicesMega = CONTENT.header.servicesMega;
   const industriesMega = CONTENT.header.industriesMega;
 
-  return (
-    <>
-      <header
-        className="site-header"
-        onMouseLeave={() => setActiveMega(null)}
-      >
-        <div className="header-left">
-          <a href={LINKS.home} className="brand-link" aria-label="Smapit home">
-            <img
-              src={ASSETS.logos.black}
-              alt="Smapit"
-              className="brand-logo-img"
-              width={110}
-              height={22}
-            />
-          </a>
-
-        </div>
-
-        <nav className="desktop-nav" aria-label="Main navigation">
-          {CONTENT.header.nav.map((item) => {
+  const navItem = (item: (typeof CONTENT.header.nav)[number]) => {
             const hasMega = "mega" in item && item.mega;
             const isOpen = hasMega && activeMega === item.mega;
             return (
@@ -75,7 +53,6 @@ export function Header() {
                 onMouseEnter={() => {
                   if (hasMega) {
                     setActiveMega(item.mega);
-                    setRegionOpen(false);
                   } else {
                     setActiveMega(null);
                   }
@@ -103,49 +80,26 @@ export function Header() {
                 </a>
               </div>
             );
-          })}
+          };
+
+  return (
+    <>
+      <header
+        className="site-header"
+        onMouseLeave={() => setActiveMega(null)}
+      >
+        <nav className="desktop-nav is-left" aria-label="Main navigation">
+          {CONTENT.header.nav.slice(0, 3).map(navItem)}
         </nav>
 
+        <a href={LINKS.home} className="brand-link" aria-label="Smapit home">
+          <img src={ASSETS.logos.white} alt="Smapit" className="brand-logo-img" width={110} height={22} />
+        </a>
+
         <div className="header-right">
-          <div className="region-switch">
-            <button
-              type="button"
-              className="region-toggle"
-              aria-label="Region: Global (English). Change region"
-              aria-expanded={regionOpen}
-              onClick={() => {
-                setRegionOpen((prev) => !prev);
-                setActiveMega(null);
-              }}
-            >
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1.2" />
-                <ellipse cx="8" cy="8" rx="3.1" ry="6.5" stroke="currentColor" strokeWidth="1.2" />
-                <path d="M1.8 6h12.4M1.8 10h12.4" stroke="currentColor" strokeWidth="1.1" />
-              </svg>
-              <span className="region-name">{CONTENT.header.regionDesktop}</span>
-              <span className="region-code">{CONTENT.header.regionMobile}</span>
-            </button>
-
-            {regionOpen && (
-              <div className="region-dropdown" role="menu">
-                {CONTENT.header.regions.map((reg) => (
-                  <a
-                    key={reg.label}
-                    href={reg.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    role="menuitem"
-                    onClick={() => setRegionOpen(false)}
-                  >
-                    <span>{reg.label}</span>
-                    {reg.active && <span className="region-dot" aria-hidden="true" />}
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
-
+          <nav className="desktop-nav is-right" aria-label="More pages">
+            {CONTENT.header.nav.slice(3).map(navItem)}
+          </nav>
           <button
             type="button"
             className="menu-toggle"
@@ -154,7 +108,6 @@ export function Header() {
             onClick={() => {
               setMenuOpen(true);
               setActiveMega(null);
-              setRegionOpen(false);
             }}
           >
             <span />
@@ -171,8 +124,6 @@ export function Header() {
         >
           <div className="mega-inner">
             <p className="mega-kicker">
-              <span className="mega-kicker-dot" aria-hidden="true" />
-              {servicesMega.eyebrow}
               <a href={servicesMega.viewAllHref} target="_blank" rel="noopener noreferrer">
                 {servicesMega.viewAllLabel} <i>→</i>
               </a>
@@ -237,8 +188,6 @@ export function Header() {
         >
           <div className="mega-inner">
             <p className="mega-kicker">
-              <span className="mega-kicker-dot" aria-hidden="true" />
-              {industriesMega.eyebrow}
               <a href={industriesMega.viewAllHref} target="_blank" rel="noopener noreferrer">
                 {industriesMega.viewAllLabel} <i>→</i>
               </a>
@@ -300,7 +249,7 @@ export function Header() {
           <div className="menu-shade" onClick={() => setMenuOpen(false)} />
           <div id="studio-menu" className="studio-menu">
             <div className="smenu-head">
-              <span className="smenu-head-label">MENU</span>
+              <span className="smenu-head-label">Menu</span>
               <button
                 type="button"
                 className="smenu-close"
@@ -326,7 +275,7 @@ export function Header() {
 
               <div className="smenu-groups">
                 <div className="smenu-group">
-                  <p className="smenu-caption">COMPANY</p>
+                  <p className="smenu-caption">Company</p>
                   <ul>
                     {CONTENT.header.drawer.company.map((item) => {
                       const isAnchor = item.href.startsWith("#");
@@ -347,7 +296,7 @@ export function Header() {
                 </div>
 
                 <div className="smenu-group">
-                  <p className="smenu-caption">EXPLORE</p>
+                  <p className="smenu-caption">Explore</p>
                   <ul>
                     {CONTENT.header.drawer.explore.map((item) => (
                       <li key={item.label}>
@@ -361,7 +310,7 @@ export function Header() {
               </div>
 
               <div className="smenu-contact">
-                <p className="smenu-caption">CONTACT</p>
+                <p className="smenu-caption">Contact</p>
                 <a href={LINKS.phone} className="smenu-phone">
                   {CONTENT.contact.phone}
                 </a>
@@ -372,7 +321,7 @@ export function Header() {
               </div>
 
               <div className="smenu-region">
-                <p className="smenu-caption">REGION</p>
+                <p className="smenu-caption">Region</p>
                 <div className="smenu-region-list">
                   {CONTENT.header.regions.map((reg) => (
                     <a

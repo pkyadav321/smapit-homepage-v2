@@ -6,7 +6,7 @@ import { FloatingAssistant } from "@/components/FloatingAssistant";
 import { FooterSection } from "@/components/FooterSection";
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
-import { NewWaySection } from "@/components/NewWaySection";
+import { JourneySection } from "@/components/JourneySection";
 import { OurApproachSection } from "@/components/OurApproachSection";
 import { SelectedWorkSection } from "@/components/SelectedWorkSection";
 import { ServicesSection } from "@/components/ServicesSection";
@@ -22,8 +22,8 @@ export default function HomePage() {
         <HeroSection />
         <ClientsSection />
         <WhoWeAreSection />
+        <JourneySection />
         <ServicesSection />
-        <NewWaySection />
         <SelectedWorkSection />
         <OurApproachSection />
         <WhySmapitSection />

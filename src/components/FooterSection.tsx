@@ -4,7 +4,7 @@ import { LINKS } from "@/config/links";
 
 export function FooterSection() {
   const f=CONTENT.footer;
-  const secondary=f.navLinks.filter(item=>!["ABOUT US","SERVICES","CONTACT"].includes(item.label));
+  const secondary=f.navLinks.filter(item=>!["About us","Services","Contact"].includes(item.label));
   return (
     <footer id="footer" className="studio-end">
       <div className="end-primary">
@@ -15,7 +15,7 @@ export function FooterSection() {
           <details name="footer-options">
             <summary>More</summary>
             <div className="end-menu">
-              {secondary.map(item=><a key={item.label} href={item.href}>{["AI","FAQ"].includes(item.label) ? item.label : item.label.toLowerCase()}</a>)}
+              {secondary.map(item=><a key={item.label} href={item.href}>{item.label}</a>)}
               <a href={LINKS.main.aboutUs}>About us</a>
               <a href={LINKS.main.services}>All services</a>
               <a href={LINKS.main.contacts}>Contact details</a>
@@ -28,7 +28,7 @@ export function FooterSection() {
         <span>{f.copyrightPrefix}{f.copyrightBrand}</span>
         <div>
           <details name="footer-options"><summary>Company details</summary><div className="end-menu">{f.cinLine}. {f.copyrightSuffix}</div></details>
-          {f.legal.map(item=><a key={item.label} href={item.href}>{item.label.toLowerCase()}</a>)}
+          {f.legal.map(item=><a key={item.label} href={item.href}>{item.label}</a>)}
           <details name="footer-options"><summary>Global</summary><div className="end-menu">
             {CONTENT.header.regions.map(region=><a href={region.href} key={region.href}>{region.label}</a>)}
           </div></details>

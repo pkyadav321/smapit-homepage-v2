@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { withBasePath } from "@/config/assets";
-import { CONTENT } from "@/config/content";
 
-export function ReelStage() {
+export function ReelStage({ children }: { children?: ReactNode }) {
   const video = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const el = video.current!;
@@ -40,9 +39,9 @@ export function ReelStage() {
 
   return (
     <div id="showreel" className="reel-stage">
-      <h1 className="reel-accessible">{CONTENT.meta.title}</h1>
       <video ref={video} muted playsInline loop preload="none" disablePictureInPicture
         aria-hidden="true" poster={withBasePath("/assets/studio-wide.webp")} />
+      {children}
     </div>
   );
 }

@@ -4,7 +4,6 @@ import { useState } from "react";
 import { CONTENT } from "@/config/content";
 import { Glow } from "./Glow";
 import { Relief } from "./Relief";
-import { SectionMark } from "./SectionMark";
 
 export function FaqSection() {
   const [openIndices, setOpenIndices] = useState<number[]>([0]);
@@ -28,10 +27,6 @@ export function FaqSection() {
         <div className="faq-inner">
           <aside className="faq-aside">
             <div className="faq-intro">
-              <div className="faq-label">
-                <SectionMark variant="bars" />
-                <span className="section-label-text">{faq.label}</span>
-              </div>
 
               <Glow className="faq-heading">
                 <span>{faq.titleLine1}</span>
@@ -43,7 +38,6 @@ export function FaqSection() {
 
             <div className="faq-contact">
               <div>
-                <p className="faq-eyebrow">{faq.promptEyebrow}</p>
                 <p className="faq-copy">{faq.promptSub}</p>
               </div>
 

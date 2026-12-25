@@ -4,7 +4,6 @@ import { useEffect, useRef } from "react";
 import { CONTENT } from "@/config/content";
 import { Glow } from "./Glow";
 import { Relief } from "./Relief";
-import { SectionMark } from "./SectionMark";
 
 export function ServicesSection() {
   const svc = CONTENT.services;
@@ -36,10 +35,6 @@ export function ServicesSection() {
         <div className="services-heading-column">
           <div className="services-sticky">
             <div className="services-intro">
-              <div className="services-label">
-                <SectionMark variant="bars" />
-                <span className="section-label-text">{svc.label}</span>
-              </div>
 
               <Glow>
                 <span>{svc.titleLine1}</span>
@@ -51,7 +46,6 @@ export function ServicesSection() {
 
             <div className="services-beyond">
               <div>
-                <p className="services-eyebrow">{svc.promptEyebrow}</p>
                 <p className="services-copy">{svc.promptSub}</p>
               </div>
               <a href={svc.ctaHref} className="project-button services-cta">
@@ -148,7 +142,6 @@ export function ServicesSection() {
 
         <div className="services-mobile-footer">
           <div>
-            <p className="services-eyebrow">{svc.promptEyebrow}</p>
             <p className="services-copy">{svc.promptSub}</p>
           </div>
           <a href={svc.ctaHref} className="project-button services-cta">

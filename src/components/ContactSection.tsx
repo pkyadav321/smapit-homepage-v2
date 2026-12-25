@@ -5,7 +5,6 @@ import { ASSETS } from "@/config/assets";
 import { CONTENT } from "@/config/content";
 import { LINKS } from "@/config/links";
 import { Glow } from "./Glow";
-import { SectionMark } from "./SectionMark";
 
 const VERT_SRC = `#version 300 es
 in vec2 a_position;
@@ -247,10 +246,6 @@ export function ContactSection() {
       <div className="contact-inner">
         <div className="contact-heading-row">
           <div className="contact-intro">
-            <div className="contact-label">
-              <SectionMark variant="bars" />
-              <span className="section-label-text">{c.label}</span>
-            </div>
 
             <div className="contact-summary">
               <p>{c.subLine1}</p>
@@ -268,7 +263,6 @@ export function ContactSection() {
         <div className="contact-content">
           <aside className="contact-aside">
             <div>
-              <p className="contact-micro">{c.infoEyebrow}</p>
               <a href={LINKS.email} className="contact-email-link">
                 {c.email}
               </a>
@@ -280,8 +274,8 @@ export function ContactSection() {
             </div>
 
             <p className="contact-clock">
-              {c.clockPrefix} <strong>GURUGRAM {times.gurugram}</strong> ·{" "}
-              <strong>DUBAI {times.dubai}</strong> · <strong>NEW YORK {times.newYork}</strong>
+              {c.clockPrefix} <strong>Gurugram {times.gurugram}</strong> ·{" "}
+              <strong>Dubai {times.dubai}</strong> · <strong>New York {times.newYork}</strong>
             </p>
           </aside>
 

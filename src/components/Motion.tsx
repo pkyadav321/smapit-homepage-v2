@@ -3,11 +3,10 @@
 import { useEffect } from "react";
 import { startLoop } from "@/lib/loop";
 import { Atmosphere } from "./Atmosphere";
-import { ProductStage } from "./ProductStage";
 
 /** Buttons lean toward the pointer; rows pass it to their own soft light. */
 const MAGNETS = ".studio-cta,.project-button,.why-cta,.contact-submit,.service-go,.sw-open,.sw-film,.ask-launch";
-const ROWS = ".faq-item,.why-row,.creative-story-nav button";
+const ROWS = ".faq-item,.why-row";
 
 /**
  * Browsers build the graphics code for a new effect the first time they paint
@@ -26,7 +25,7 @@ function rehearse() {
     copy.className = "rehearsal";
     copy.setAttribute("aria-hidden", "true");
     copy.inert = true;
-    for (const query of [".about-heading", ".services-intro .lamp", ".service-title", ".creative-intro .lamp", ".creative-chapter h3", ".sw-title", ".testimonials-heading", ".contact-heading", ".about-photo-right", ".creative-canvas"]) {
+    for (const query of [".services-intro .lamp", ".service-title", ".sw-title", ".testimonials-heading", ".contact-heading"]) {
       const source = document.querySelector<HTMLElement>(query);
       if (!source) continue;
       const el = source.cloneNode(true) as HTMLElement;
@@ -89,7 +88,6 @@ export function Motion() {
   return (
     <>
       <Atmosphere />
-      <ProductStage />
     </>
   );
 }

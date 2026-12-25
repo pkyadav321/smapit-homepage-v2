@@ -10,7 +10,7 @@ html.lenis {height:auto}
 .lenis.lenis-smooth [data-lenis-prevent] {overscroll-behavior:contain}
 body main :is(.about,.service-section,.creative-story,.sw,.testimonials,.why-section,.faq-shell,.contact-section,.clients-section),
 body .hero,body .hero .hero-actions,body .studio-end {background:none}
-main .testimonials .testimonial-card {background:#191a20a6}
+main .testimonials .testimonial-card {background:#191e20a6}
 .creative-story .creative-canvas {background:#12131580}
 
 main .contact-wave {mask:linear-gradient(transparent,#000 30%,transparent 92%)}
@@ -18,7 +18,7 @@ main .contact-wave {mask:linear-gradient(transparent,#000 30%,transparent 92%)}
 
 /* --- Film: full width at its own shape, never cropped or padded --- */
 body .hero {height:auto}
-.hero .reel-stage {flex:none;width:100%;aspect-ratio:16/9;background:#090912}
+.hero .reel-stage {flex:none;width:100%;aspect-ratio:16/9;background:#0a0f11}
 .hero .reel-stage video {object-fit:fill;transform:none}
 @media (max-width:600px) and (max-aspect-ratio:1/1) {
   .hero .reel-stage {aspect-ratio:406/720}
@@ -27,7 +27,7 @@ body .hero {height:auto}
 /* --- Headings: Apple iOS Liquid Glass white finish with organic liquid glow --- */
 body main .lamp {
   position:relative;background:none;
-  color:#f2f4fc;-webkit-text-fill-color:currentColor;
+  color:#f2f9fc;-webkit-text-fill-color:currentColor;
 }
 body main .lamp .lamp-box {display:flow-root;position:relative;color:inherit}
 body main .lamp-box > :is(.lamp-ink,.lamp-lit,.lamp-bloom,.lamp-rim) {display:block;color:inherit}
@@ -37,7 +37,7 @@ body main .lamp .lamp-rim {
   position:absolute;inset:calc(var(--pad)*-1);padding:var(--pad);
   pointer-events:none;user-select:none;opacity:var(--on,1);
   color:transparent;-webkit-text-fill-color:transparent;
-  text-shadow:0 -1px 0 #ffffffd9,0 1px .5px #ffffff38,0 4px 12px #04041580;
+  text-shadow:0 -1px 0 #ffffffd9,0 1px .5px #ffffff38,0 4px 12px #090e1080;
 }
 /* Pure frosted crystal-white Liquid Glass body: smooth pillow curve with ZERO hard
    horizontal line; starts and ends on #ffffff so g and p tails have no seam. */
@@ -49,12 +49,12 @@ body main .lamp-ink {
     linear-gradient(
       180deg,
       #ffffff 0%,
-      #f6f8ff 24%,
-      #d4dbf0 52%,
-      #eef2ff 78%,
+      #f6fdff 24%,
+      #d4e9f0 52%,
+      #eefaff 78%,
       #ffffff 100%
     ),
-    linear-gradient(125deg,#fff0e8,#eae5fb 50%,#e2f0ff);
+    linear-gradient(125deg,#ffefe8,#e5f5fb 50%,#e2f7ff);
   background-size:100% 1lh,100% 100%;
   background-position:0 .12em,0 0;
   background-repeat:repeat-y,no-repeat;
@@ -78,11 +78,11 @@ body main .lamp-box:not([data-on]) > :is(.lamp-lit,.lamp-bloom) {visibility:hidd
 body main .lamp .lamp-lit {
   --rest:.84;
   background-image:
-    radial-gradient(circle clamp(140px,17vw,240px) at var(--at),#ffffff 0%,#ffffffeb 24%,#e8f2ff6b 52%,transparent 78%),
+    radial-gradient(circle clamp(140px,17vw,240px) at var(--at),#ffffff 0%,#ffffffeb 24%,#e8f9ff6b 52%,transparent 78%),
     radial-gradient(closest-side,#ffffff 0%,#ffffffe6 32%,#ffffff59 62%,transparent 100%),
-    radial-gradient(closest-side,#ff8f88e6 0%,#ff766f8f 38%,#ff766f26 68%,transparent 100%),
-    radial-gradient(closest-side,#6cc0ffeb 0%,#429eff94 38%,#429eff2e 68%,transparent 100%),
-    radial-gradient(closest-side,#d7c4ff99 0%,#9774fc45 45%,transparent 80%),
+    radial-gradient(closest-side,#ffaa88e6 0%,#ff986f8f 38%,#ff986f26 68%,transparent 100%),
+    radial-gradient(closest-side,#6cd8ffeb 0%,#42cdff94 38%,#42cdff2e 68%,transparent 100%),
+    radial-gradient(closest-side,#c4efff99 0%,#74d8fc45 45%,transparent 80%),
     linear-gradient(180deg,#ffffffc8 0%,#ffffff48 26%,transparent 50% 68%,#ffffff52 88%,#ffffffc8 100%);
   background-size:100% 100%,58% 185%,68% 210%,68% 210%,65% 200%,100% 1lh;
   background-position:0 0,20% 25%,-30% 15%,130% 85%,50% 50%,0 var(--pad);
@@ -90,10 +90,10 @@ body main .lamp .lamp-lit {
   animation:liquid-gloss 9s ease-in-out infinite alternate;
 }
 /* Luminous, vibrant Liquid Glass aura — stronger and more alive, yet clean without
-   muddy haze. Synced coral (#ff766f) and electric blue (#429eff) liquid pools. */
+   muddy haze. Synced coral (#fb500b) and electric blue (#0086ae) liquid pools. */
 body main .lamp .lamp-bloom {
   --rest:.38;
-  text-shadow:0 0 .08em #ffffffad,0 0 .2em #b69bffba,0 0 .36em #9774fc80;
+  text-shadow:0 0 .08em #ffffffad,0 0 .2em #9be4ffba,0 0 .36em #74d8fc80;
 }
 body main .lamp .lamp-bloom:is(.is-warm,.is-cool) {
   --rest:.52;
@@ -105,11 +105,11 @@ body main .lamp .lamp-bloom:is(.is-warm,.is-cool) {
   mask-repeat:no-repeat;mask-composite:intersect,add,add;
 }
 body main .lamp .lamp-bloom.is-warm {
-  text-shadow:0 0 .12em #ff9c94f0,0 0 .28em #ff766fc7;
+  text-shadow:0 0 .12em #ffb294f0,0 0 .28em #ff986fc7;
   animation:liquid-warm 9s ease-in-out infinite alternate;
 }
 body main .lamp .lamp-bloom.is-cool {
-  text-shadow:0 0 .12em #7ec7fff0,0 0 .28em #429effc7;
+  text-shadow:0 0 .12em #7eddfff0,0 0 .28em #42cdffc7;
   animation:liquid-cool 9s ease-in-out infinite alternate;
 }
 body main .lamp-box:not([data-on]) > :is(.lamp-lit,.lamp-bloom) {animation:none}
@@ -140,15 +140,15 @@ body main .sw-scene[data-unseen=true] .lamp-box > :is(.lamp-lit,.lamp-bloom,.lam
 body main .lamp :is(span,a):not(.lamp-box,.lamp-ink,.lamp-lit,.lamp-bloom,.lamp-rim) {
   background:none;color:inherit;-webkit-text-fill-color:inherit;
 }
-body main .creative-intro .lamp-ink .muted-line {-webkit-text-fill-color:#a9a6bb}
+body main .creative-intro .lamp-ink .muted-line {-webkit-text-fill-color:#a6b5bb}
 /* The quote keeps its word-by-word reveal; the lamp only lights read words. */
 body main .testimonial-quote .lamp-rim {display:none}
 body main .testimonial-quote .lamp-ink {background:none;-webkit-text-fill-color:currentColor}
-body main .testimonial-quote .lamp-ink .approach-word {color:#77738a;-webkit-text-fill-color:currentColor;transition:color .5s}
-body main .testimonial-quote .lamp-ink .approach-word.is-lit {color:#e6e2f2}
+body main .testimonial-quote .lamp-ink .approach-word {color:#73848a;-webkit-text-fill-color:currentColor;transition:color .5s}
+body main .testimonial-quote .lamp-ink .approach-word.is-lit {color:#e2eef2}
 body main .testimonial-quote :is(.lamp-lit,.lamp-bloom) {--rest:0;background:none;animation:none;-webkit-text-fill-color:#fff}
 body main .testimonial-quote .lamp-bloom:is(.is-warm,.is-cool) {display:none}
-body main .testimonial-quote .lamp-bloom {-webkit-text-fill-color:transparent;text-shadow:0 0 .06em #c9b9ff8c,0 0 .16em #a78eff80}
+body main .testimonial-quote .lamp-bloom {-webkit-text-fill-color:transparent;text-shadow:0 0 .06em #b9ecff8c,0 0 .16em #8ee1ff80}
 body main .testimonial-quote :is(.lamp-lit,.lamp-bloom) .approach-word {opacity:.12;transition:opacity .5s}
 body main .testimonial-quote :is(.lamp-lit,.lamp-bloom) .approach-word.is-lit {opacity:1}
 
@@ -179,12 +179,12 @@ body main .rehearsal .lamp-box > :is(.lamp-lit,.lamp-bloom) {visibility:visible;
   :is(.faq-item,.why-row,.creative-story-nav button) {position:relative}
   :is(.faq-item,.why-row,.creative-story-nav button)::before {
     content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .6s;
-    background:radial-gradient(circle 340px at var(--mx,50%) var(--my,50%),#9c85f02b,#8f75e21a 34%,#8f75e20a 66%,transparent);
+    background:radial-gradient(circle 340px at var(--mx,50%) var(--my,50%),#85d3f02b,#75c5e21a 34%,#75c5e20a 66%,transparent);
   }
   :is(.faq-item,.why-row,.creative-story-nav button)[data-lit]::before {opacity:1}
   :is(.nav-link,.market-names span,.end-primary a) {transition:color .35s,text-shadow .5s,translate .5s}
   body .site-header .nav-link:hover,.end-primary a:hover,.market-names span:hover {
-    color:#fff;text-shadow:0 0 12px #b7a2ff80,0 0 30px #8f75e259;
+    color:#fff;text-shadow:0 0 12px #a2e6ff80,0 0 30px #75c5e259;
   }
   .market-names span:hover,.end-primary a:hover {translate:0 -2px}
 }

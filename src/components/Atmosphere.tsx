@@ -4,10 +4,9 @@ import { useEffect, useRef } from "react";
 import { ease, mix, onTick } from "@/lib/loop";
 
 /**
- * Brand gradients from the Smapit board as soft luminous washes on a bright
- * gallery-white (#fcfcfe) canvas: violet leads, coral, electric blue and
- * magenta support it around the edges of each section.
- * Each stage is [x, y, strength] for violet, coral, blue and magenta.
+ * The Smapit gradient map as soft washes on white: orange and teal, with a
+ * little of the dark between them. Each stage is [x, y, strength] for
+ * teal, orange, teal and the dark patch.
  */
 type Light = [number, number, number];
 type Stage = [Light, Light, Light, Light];
@@ -41,20 +40,18 @@ void main(){
   // Fold the brand washes softly, like Smapit's mesh gradients.
   q+=.075*vec2(sin(p.y*3.1+time*.17),cos(p.x*2.7-time*.13));
   q+=.035*vec2(cos(p.y*5.3-time*.11+q.x*2.),sin(p.x*4.6+time*.15));
-  vec3 base=vec3(.988,.988,.996);
+  vec3 base=vec3(1.);
   vec3 c=base;
-  // Smapit brand palette blended cleanly onto bright gallery white:
-  // Violet #8f6bf5, Coral #ff766f, Electric Blue #429eff, Magenta #e0559c.
-  c=mix(c,vec3(.62,.48,.98),clamp(pool(q,l[0],.58)*.26,0.,.36));
-  c=mix(c,vec3(1.0,.52,.49),clamp(pool(q,l[1],.48)*.23,0.,.32));
-  c=mix(c,vec3(.30,.64,1.0),clamp(pool(q,l[2],.56)*.22,0.,.30));
-  c=mix(c,vec3(.92,.40,.68),clamp(pool(q,l[3],.44)*.19,0.,.26));
+  c=mix(c,vec3(0.,.525,.682),clamp(pool(q,l[0],.58)*.17,0.,.22));
+  c=mix(c,vec3(.984,.314,.043),clamp(pool(q,l[1],.48)*.22,0.,.28));
+  c=mix(c,vec3(0.,.525,.682),clamp(pool(q,l[2],.56)*.10,0.,.14));
+  c=mix(c,vec3(.24,.15,.13),clamp(pool(q,l[3],.34)*.03,0.,.04));
   // Narrow screens hold every pool at once, so keep the canvas airy.
   c=mix(base,c,mix(.58,1.,smoothstep(.5,1.4,size.x/size.y)));
   vec2 d=p-lamp/size.y;
   float r=dot(d,d);
   // Soft prismatic cursor shimmer on white.
-  c=mix(c,vec3(.66,.54,1.0),clamp(power*.10*exp(-r/.075),0.,.14));
+  c=mix(c,vec3(1.,.72,.58),clamp(power*.10*exp(-r/.075),0.,.14));
   c=mix(c,vec3(1.0,.99,1.0),clamp(power*.22*exp(-r/.012),0.,.25));
   // Fine dither keeps long bright gradients free of banding.
   c+=(hash(gl_FragCoord.xy+fract(time))-.5)/160.;

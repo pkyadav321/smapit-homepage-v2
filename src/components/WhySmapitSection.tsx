@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { CONTENT } from "@/config/content";
 import { Glow } from "./Glow";
-import { SectionMark } from "./SectionMark";
 
 export function WhySmapitSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -18,10 +17,6 @@ export function WhySmapitSection() {
       </div>
 
       <div className="why-inner">
-        <div className="why-label">
-          <SectionMark variant="chevrons" />
-          <span className="section-label-text">{why.label}</span>
-        </div>
 
         <div className="why-heading">
           <Glow>

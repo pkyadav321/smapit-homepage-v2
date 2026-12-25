@@ -136,7 +136,6 @@ export function FloatingAssistant() {
               <span>{a.panelTitle}</span>
             </div>
             <div className="lens-meta">
-              <span>{a.sceneLabel}</span>
               <span>{formatTimecode(seconds)}</span>
             </div>
             <div className="lens-tools">

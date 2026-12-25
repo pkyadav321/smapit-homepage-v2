@@ -6,21 +6,22 @@
 @import "./motion.css";
 @import "./light.css";
 @import "./bright.css";
+@import "./brand.css";
 
 :root {
   --gutter: 20px;
   --header: 44px;
   --content: 1550px;
-  --accent: #8f75e2;
-  --accent-deep: #6e54c7;
-  --accent-bright: #c4b4f7;
-  --coral: #ff918c;
+  --accent: #75c5e2;
+  --accent-deep: #54a8c7;
+  --accent-bright: #b4e5f7;
+  --coral: #ffad8c;
   --coral-ink: #131416;
   --charcoal: #131416;
   --black: #131416;
   --near-black: #131416;
   --dark-deep: #0d0e10;
-  --dark-alt: #1b1c20;
+  --dark-alt: #1b1f20;
   --dark-section: #131416;
   --light-section: #f4f4f6;
   --white: #ffffff;
@@ -31,11 +32,11 @@
   --ask-bg: #131416;
   --ask-line: rgba(255, 255, 255, 0.09);
   --ask-soft: rgba(255, 255, 255, 0.55);
-  --ask-accent: #8f75e2;
-  --ask-highlight: #ff918c;
+  --ask-accent: #75c5e2;
+  --ask-highlight: #ffad8c;
   --status-green: #3ddc84;
-  --font-sans: "Urbanist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: "Urbanist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Avenir", "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 @media (min-width: 810px) {
@@ -131,7 +132,7 @@ svg {
   line-height: 1;
   letter-spacing: -0.02em;
   white-space: nowrap;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 /* Shared Primary CTA Button (.project-button) */
@@ -147,7 +148,7 @@ svg {
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.01em;
-  text-transform: uppercase;
+  text-transform: none;
   overflow: hidden;
   border: 0;
   transition: background-color 0.4s ease, color 0.35s ease;
